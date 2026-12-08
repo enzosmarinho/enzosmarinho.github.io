@@ -165,31 +165,9 @@ ul, ol { padding: 0; list-style: none; }
 }
 
 /* ==========================================================================
-   ANIMAÇÕES DE CORTE & SPOTLIGHT INTERATIVO (60FPS GPU)
+   ANIMAÇÕES GSAP & SPOTLIGHT INTERATIVO (60FPS GPU — SEMPRE ATIVO)
    ========================================================================== */
-html.js-anim [data-reveal].is-pending {
-  opacity: 0;
-  transform: translateY(20px);
-}
-html.js-anim [data-reveal] {
-  transition: opacity 460ms var(--cut-ease), transform 520ms var(--cut-ease);
-  transition-delay: var(--delay, 0ms);
-}
-html.js-anim [data-reveal].is-in,
-html.js-anim-safe [data-reveal] {
-  opacity: 1;
-  transform: none;
-}
-
-html.js-anim .hero-enter {
-  opacity: 0;
-  transform: translateY(16px);
-  animation: heroCut 580ms var(--cut-ease) forwards;
-  animation-delay: var(--delay, 0ms);
-}
-@keyframes heroCut {
-  to { opacity: 1; transform: none; }
-}
+[data-reveal] { will-change: transform, opacity; }
 
 /* Brilho sutil de estúdio seguindo o cursor nos cards escuros */
 [data-spotlight] {
@@ -201,22 +179,34 @@ html.js-anim .hero-enter {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(141, 155, 255, 0.15), transparent 65%);
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(141, 155, 255, 0.18), transparent 64%);
   opacity: 0;
-  transition: opacity 260ms ease;
+  transition: opacity 240ms ease;
   pointer-events: none;
   z-index: 0;
 }
 [data-spotlight]:hover::before { opacity: 1; }
 [data-spotlight] > * { position: relative; z-index: 1; }
 
-/* Pulso tátil quando o valor da calculadora muda */
-@keyframes numBump {
-  0% { transform: scale(1); }
-  45% { transform: scale(1.07); color: var(--chroma-bright); }
-  100% { transform: scale(1); }
+/* Perspectiva 3D sutil para os cards da vitrine */
+.reel-grid { perspective: 1100px; }
+.reel-card { will-change: transform; transform-style: preserve-3d; }
+
+/* Linha conectora dos 4 passos (desenha ao entrar na tela via GSAP) */
+.steps-wrap { position: relative; }
+.steps-connector {
+  position: absolute;
+  top: 2.35rem;
+  left: 2rem;
+  right: 2rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--chroma), rgba(43, 63, 224, 0.25));
+  transform-origin: left center;
+  z-index: 0;
+  pointer-events: none;
 }
-.is-bumped { animation: numBump 260ms var(--ease); }
+.steps-grid { position: relative; z-index: 1; }
+@media (max-width: 1080px) { .steps-connector { display: none; } }
 
 /* ==========================================================================
    TIPOGRAFIA
@@ -697,23 +687,22 @@ html.js-anim .hero-enter {
 .marquee {
   background: var(--chroma);
   color: var(--ink-inv);
-  padding-block: 0.85rem;
+  padding-block: 0.9rem;
   overflow: hidden;
-  border-top: 1px solid rgba(242, 238, 229, 0.16);
-  border-bottom: 1px solid rgba(242, 238, 229, 0.16);
+  border-top: 1px solid rgba(242, 238, 229, 0.18);
+  border-bottom: 1px solid rgba(242, 238, 229, 0.18);
+  cursor: default;
 }
 .marquee__track {
   display: flex;
   width: max-content;
-  gap: 2rem;
-  animation: marqueeRoll 28s linear infinite;
   will-change: transform;
 }
-.marquee:hover .marquee__track { animation-play-state: paused; }
 .marquee__group {
   display: flex;
   align-items: center;
   gap: 2rem;
+  padding-right: 2rem;
   flex-shrink: 0;
 }
 .marquee__item {
@@ -721,7 +710,7 @@ html.js-anim .hero-enter {
   align-items: center;
   gap: 2rem;
   font-family: var(--font-display);
-  font-size: 0.98rem;
+  font-size: 1rem;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -731,11 +720,7 @@ html.js-anim .hero-enter {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: rgba(242, 238, 229, 0.72);
-}
-@keyframes marqueeRoll {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(-50% - 1rem)); }
+  background: rgba(242, 238, 229, 0.78);
 }
 
 /* Faixa de filtro direto */
@@ -806,7 +791,13 @@ html.js-anim .hero-enter {
 }
 .phil-frame__media img { z-index: 1; }
 .phil-frame__media video { z-index: 2; }
-.phil-frame__before { opacity: 0; transform: scale(1.03); pointer-events: none; z-index: 3 !important; }
+.phil-frame__before {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+  z-index: 4 !important;
+  object-position: 50% 25% !important;
+}
 .phil-frame.is-before .phil-frame__before { opacity: 1; transform: scale(1); }
 
 .phil-frame__layers { display: grid; grid-template-columns: 1fr 1fr; background: var(--ink); color: var(--ink-inv); border-top: 1px solid var(--studio-line); }
@@ -827,10 +818,8 @@ html.js-anim .hero-enter {
   border-radius: 99px;
   background: #8e897f;
   transform-origin: left center;
-  transition: transform 760ms var(--cut-ease);
 }
 .metric-bar__fill--chroma { background: var(--chroma); }
-html.js-anim .metric-bars.is-pending .metric-bar__fill { transform: scaleX(0.06); }
 
 .phil-quote { padding: 1.25rem 1.35rem; border-radius: var(--r-md); background: var(--ink); color: var(--ink-inv); display: grid; gap: 0.65rem; }
 .phil-quote blockquote { font-family: var(--font-display); font-size: clamp(1.12rem, 1.55vw, 1.34rem); line-height: 1.32; }
@@ -1340,11 +1329,5 @@ html.js-anim .metric-bars.is-pending .metric-bar__fill { transform: scaleX(0.06)
   .stepper-row { flex-wrap: wrap; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .rec-dot, .marquee__track { animation: none !important; }
-  html.js-anim [data-reveal],
-  html.js-anim .hero-enter { opacity: 1 !important; transform: none !important; animation: none !important; }
-  html.js-anim .metric-bars .metric-bar__fill { transform: none !important; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-}
+/* Nota: não bloqueamos o marquee nem as animações automaticamente no Windows
+   quando o usuário pediu o site dinâmico; o botão "Pausar prévias" controla os vídeos. */

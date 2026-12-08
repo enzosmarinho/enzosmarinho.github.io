@@ -20,12 +20,7 @@
   <link rel="preload" href="fonts/ArchivoTela-Black.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="fonts/ArchivoTexto-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <script>
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('js-anim');
-      setTimeout(() => document.documentElement.classList.add('js-anim-safe'), 1800);
-    }
-  </script>
+  <script src="vendor/gsap.min.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -248,15 +243,17 @@
             <button type="button" data-phil-mode="after" aria-pressed="true">Depois: previsão do tempo</button>
           </div>
           <div class="phil-frame__media">
-            <img
+            <video
               class="phil-frame__before"
-              src="media/phil-treino.webp"
-              srcset="media/phil-treino-720.webp 720w, media/phil-treino.webp 1080w"
-              sizes="(max-width: 1080px) 92vw, 44vw"
-              alt="Antes: vídeo comum do Phil treinando na barra, sem explicação na frente"
-              width="1080"
-              height="1350"
-              loading="lazy">
+              src="media/phil-antes.mp4"
+              poster="media/phil-treino.webp"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              disablepictureinpicture
+              aria-hidden="true"></video>
             <img
               src="media/phil-explica.webp"
               srcset="media/phil-explica-720.webp 720w, media/phil-explica.webp 1080w"
@@ -567,7 +564,9 @@
           </p>
         </div>
 
-        <ol class="steps-grid">
+        <div class="steps-wrap">
+          <div class="steps-connector" data-steps-line aria-hidden="true"></div>
+          <ol class="steps-grid">
           <li class="step-card" data-reveal style="--delay: 0ms">
             <div class="step-card__num">
               <span>PASSO 01</span>
@@ -604,6 +603,7 @@
             <p>Os vídeos chegam prontos na sexta para você postar. Sete dias depois, comparo os números com a régua do seu próprio perfil e ajusto a próxima semana.</p>
           </li>
         </ol>
+        </div>
 
         <div class="roles-split" aria-label="Quem faz o quê" data-reveal>
           <div class="role-box role-box--me">

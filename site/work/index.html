@@ -19,12 +19,7 @@
   <link rel="preload" href="../fonts/ArchivoTela-Black.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="../fonts/ArchivoTexto-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="../styles.css">
-  <script>
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('js-anim');
-      setTimeout(() => document.documentElement.classList.add('js-anim-safe'), 1800);
-    }
-  </script>
+  <script src="../vendor/gsap.min.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
