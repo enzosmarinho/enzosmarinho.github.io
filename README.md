@@ -1,15 +1,18 @@
-# Enzo Marinho
+# Enzo Marinho — Site-funil e portfólio
 
-Portfólio oficial: https://enzosmarinho.github.io/
+Site estático publicado gratuitamente no GitHub Pages em `https://enzosmarinho.github.io/` (versão em inglês para vagas e podcasts em `/work/`).
 
-Vídeo, criação e apoio para quem quer produzir. Aplicação estática independente de plataforma de criação, publicada no GitHub Pages.
+## Ajustes rápidos
 
-## Desenvolvimento e publicação
+Abra `site/site.js` no objeto `CONFIG`:
+- `whatsapp`: adicione DDI + DDD + número (ex.: `'5518999999999'`) para abrir direto na sua conversa.
+- `precoDiagnostico`: `350` (padrão) ou `150` (promocional). O site atualiza o valor único em toda a página.
 
-`npm ci` instala as dependências. `npm run dev` inicia a prévia local. `npm exec tsc -- --noEmit` verifica tipos. `npm run build` gera o site em `dist/client`; `node scripts/prepare-pages.mjs` prepara essa pasta para hospedagem estática.
+## Estrutura publicada (`site/`)
 
-A publicação é feita por `.github/workflows/pages.yml` após push autorizado para `main`. GitHub Pages deve usar **GitHub Actions** como fonte. A mesma pasta final pode ser hospedada em outro servidor de arquivos estáticos.
-
-`app/portfolio-data.ts` organiza os destaques; `app/voti-films.ts` contém a seleção da VOTI. Prévia local silenciosa em loop, capa permanente de segurança e link direto para cada publicação original. A reprodução economiza recursos fora da tela; não há botão de pausa nem modal.
-
-O GitHub Pages possui limites de tamanho e tráfego: https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits . Não há contrato de hospedagem ilimitada.
+- `index.html` — página principal PT-BR (funil completo)
+- `work/index.html` — página em inglês para vagas e podcasts
+- `404.html`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `share.jpg`
+- `styles.css`, `site.js`
+- `fonts/` — fontes OFL locais (`Archivo Tela`, `Archivo Texto`, `IBM Plex Mono`)
+- `media/` — vídeos e imagens autorizados
