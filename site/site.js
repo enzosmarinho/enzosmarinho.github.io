@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Enzo Marinho — site.js (v3 Mobile-First + GSAP Limpo + Portfólio /videos/)
+   Enzo Marinho — site.js (v4 Editorial + Marquee 100% Sem Vazio + Abas IG)
    ========================================================================== */
 
 const CONFIG = {
@@ -60,10 +60,70 @@ if (mobileDock && heroEl && 'IntersectionObserver' in window) {
 }
 
 // --------------------------------------------------------------------------
-// 2. ANIMAÇÕES GSAP LIMPAS (MARQUEE VIVO, ENTRADAS, LINHA, BARRAS, CONTADORES)
+// 2. FAIXA AZUL CONTÍNUA 100% SEM VAZIO (CLONAGEM DINÂMICA + LOOP EM PIXELS)
 // --------------------------------------------------------------------------
 let marqueeTween = null;
 
+const initMarquee = () => {
+  const marqueeTrack = document.querySelector('.marquee__track');
+  const marqueeWrap = document.querySelector('.marquee');
+  if (!marqueeTrack || !marqueeWrap) return;
+
+  const firstGroup = marqueeTrack.querySelector('.marquee__group');
+  if (!firstGroup) return;
+
+  // Remove clones antigos antes de recalcular
+  [...marqueeTrack.querySelectorAll('.marquee__group')].slice(1).forEach((el) => el.remove());
+
+  const groupW = firstGroup.getBoundingClientRect().width;
+  if (groupW <= 10) return;
+
+  // Garante preenchimento total em qualquer tela (até 4K) + sobra dupla para o loop nunca abrir espaço vazio
+  const minTrackWidth = Math.max(window.innerWidth, 2560) + groupW * 2;
+  const totalCopies = Math.max(4, Math.ceil(minTrackWidth / groupW));
+
+  for (let i = 1; i < totalCopies; i += 1) {
+    const clone = firstGroup.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    marqueeTrack.appendChild(clone);
+  }
+
+  if (marqueeTween) marqueeTween.kill();
+
+  if (G) {
+    G.set(marqueeTrack, { x: 0 });
+    marqueeTween = G.to(marqueeTrack, {
+      x: -groupW,
+      duration: Math.max(14, groupW / 58),
+      ease: 'none',
+      repeat: -1,
+    });
+  }
+};
+
+const marqueeWrapEl = document.querySelector('.marquee');
+if (marqueeWrapEl && G) {
+  marqueeWrapEl.addEventListener('mouseenter', () => {
+    if (marqueeTween) G.to(marqueeTween, { timeScale: 0.28, duration: 0.35, ease: 'power2.out' });
+  });
+  marqueeWrapEl.addEventListener('mouseleave', () => {
+    if (marqueeTween) G.to(marqueeTween, { timeScale: 1, duration: 0.45, ease: 'power2.out' });
+  });
+}
+
+initMarquee();
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(initMarquee);
+}
+let resizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(initMarquee, 180);
+});
+
+// --------------------------------------------------------------------------
+// 3. ANIMAÇÕES GSAP LIMPAS (HERO, REVEALS, LINHA, BARRAS, CONTADORES)
+// --------------------------------------------------------------------------
 if (G) {
   const heroItems = document.querySelectorAll('.hero-enter');
   if (heroItems.length) {
@@ -74,23 +134,15 @@ if (G) {
     );
   }
 
-  // Faixa azul contínua em GSAP (nunca trava no Windows + acelera suave no scroll)
-  const marqueeTrack = document.querySelector('.marquee__track');
-  const marqueeWrap = document.querySelector('.marquee');
-  if (marqueeTrack) {
-    marqueeTween = G.to(marqueeTrack, {
-      xPercent: -50,
-      duration: 24,
-      ease: 'none',
-      repeat: -1,
-    });
-    if (marqueeWrap) {
-      marqueeWrap.addEventListener('mouseenter', () => G.to(marqueeTween, { timeScale: 0.25, duration: 0.4, ease: 'power2.out' }));
-      marqueeWrap.addEventListener('mouseleave', () => G.to(marqueeTween, { timeScale: 1, duration: 0.5, ease: 'power2.out' }));
-    }
+  const heroSubject = document.querySelector('.hero__subject, .perfil-hero__cutout');
+  if (heroSubject) {
+    G.fromTo(
+      heroSubject,
+      { y: 22, autoAlpha: 0 },
+      { y: 0, autoAlpha: 1, duration: 0.78, delay: 0.12, ease: 'power3.out', clearProps: 'transform,opacity,visibility' }
+    );
   }
 
-  // Entradas limpas ao rolar
   const revealNodes = [...document.querySelectorAll('[data-reveal]')];
   if (revealNodes.length && 'IntersectionObserver' in window) {
     const rio = new IntersectionObserver((entries) => {
@@ -115,7 +167,6 @@ if (G) {
     });
   }
 
-  // Linha conectora da semana
   const stepsLine = document.querySelector('[data-steps-line]');
   if (stepsLine && 'IntersectionObserver' in window) {
     G.set(stepsLine, { scaleX: 0 });
@@ -128,7 +179,6 @@ if (G) {
     lio.observe(stepsLine);
   }
 
-  // Barras do Caso Phil crescendo ao entrar na tela
   const barsWrap = document.querySelector('.metric-bars');
   if (barsWrap && 'IntersectionObserver' in window) {
     const fills = barsWrap.querySelectorAll('.metric-bar__fill');
@@ -142,7 +192,6 @@ if (G) {
     bio.observe(barsWrap);
   }
 
-  // Contadores reais (2.318 views, 98 vídeos)
   const countEls = [...document.querySelectorAll('[data-count]')];
   if (countEls.length && 'IntersectionObserver' in window) {
     const cio = new IntersectionObserver((entries) => {
@@ -167,7 +216,6 @@ if (G) {
   }
 }
 
-// Barra fina de progresso + aceleração suave do marquee no scroll
 const scrollBar = document.querySelector('[data-scroll-progress]');
 let lastScrollY = window.scrollY;
 let boostTimer = null;
@@ -182,7 +230,7 @@ const onScroll = () => {
   if (G && marqueeTween) {
     const delta = Math.abs(window.scrollY - lastScrollY);
     if (delta > 3) {
-      const boost = Math.min(2.8, 1 + delta * 0.04);
+      const boost = Math.min(2.6, 1 + delta * 0.035);
       G.to(marqueeTween, { timeScale: boost, duration: 0.16, overwrite: 'auto' });
       clearTimeout(boostTimer);
       boostTimer = setTimeout(() => {
@@ -202,22 +250,22 @@ window.addEventListener('scroll', () => {
 onScroll();
 
 // --------------------------------------------------------------------------
-// 3. VÍDEOS MUDOS EM LOOP GARANTIDO (CARREGAMENTO INTELIGENTE NO MOBILE)
+// 4. VÍDEOS MUDOS EM LOOP GARANTIDO (NÃO INTERFERE EM PLAYERS COM CONTROLS)
 // --------------------------------------------------------------------------
-const videos = [...document.querySelectorAll('video')];
+const videos = [...document.querySelectorAll('video:not([controls])')];
 const pauseButtons = [...document.querySelectorAll('[data-pause-previews]')];
 let globalPaused = false;
 
 const ensurePlay = (vid) => {
-  if (globalPaused) return;
+  if (globalPaused || vid.hasAttribute('controls')) return;
   const philWrap = vid.closest('[data-phil-frame]');
   if (philWrap) {
     const isBeforeMode = philWrap.classList.contains('is-before');
     const isBeforeVid = vid.classList.contains('phil-frame__before');
     if (isBeforeMode !== isBeforeVid) return;
   }
-  const group = vid.closest('.portfolio-group');
-  if (group && group.hidden) return;
+  const hiddenAncestor = vid.closest('[hidden]');
+  if (hiddenAncestor) return;
 
   if (!vid.getAttribute('src') && vid.dataset.src) {
     vid.src = vid.dataset.src;
@@ -276,7 +324,7 @@ pauseButtons.forEach((btn) => btn.addEventListener('click', () => setGlobalPause
 syncGlobalButtons();
 
 // --------------------------------------------------------------------------
-// 4. SWITCH ANTES VS. DEPOIS NO CASO PHIL (DOIS VÍDEOS REAIS)
+// 5. SWITCH ANTES VS. DEPOIS NO CASO PHIL (DOIS VÍDEOS REAIS)
 // --------------------------------------------------------------------------
 document.querySelectorAll('[data-phil-frame]').forEach((philFrame) => {
   const btns = [...philFrame.querySelectorAll('[data-phil-mode]')];
@@ -308,7 +356,34 @@ document.querySelectorAll('[data-phil-frame]').forEach((philFrame) => {
 });
 
 // --------------------------------------------------------------------------
-// 5. FILTRO DE CATEGORIAS NA PÁGINA /videos/
+// 6. ABAS INTELIGENTES (RESUMO / ESPIAR @enzosmarinho NA HOME)
+// --------------------------------------------------------------------------
+document.querySelectorAll('[data-tab-group]').forEach((group) => {
+  const tabs = [...group.querySelectorAll('[role="tab"]')];
+  const panes = [...group.querySelectorAll('[role="tabpanel"]')];
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const targetId = tab.getAttribute('aria-controls');
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      panes.forEach((pane) => {
+        const active = pane.id === targetId;
+        pane.hidden = !active;
+        if (active) {
+          if (G) {
+            G.fromTo(pane, { y: 8, autoAlpha: 0.35 }, { y: 0, autoAlpha: 1, duration: 0.32, ease: 'power2.out', clearProps: 'transform,opacity,visibility' });
+          }
+          pane.querySelectorAll('video').forEach(ensurePlay);
+        } else {
+          pane.querySelectorAll('video').forEach((v) => v.pause());
+        }
+      });
+    });
+  });
+});
+
+// --------------------------------------------------------------------------
+// 7. FILTRO DE CATEGORIAS EM /videos/ E EDITORIAS EM /perfil/
 // --------------------------------------------------------------------------
 const filterPills = [...document.querySelectorAll('[data-filter-cat]')];
 const portfolioGroups = [...document.querySelectorAll('.portfolio-group[data-cat]')];
@@ -335,8 +410,33 @@ if (filterPills.length && portfolioGroups.length) {
   });
 }
 
+const igPills = [...document.querySelectorAll('[data-ig-cat]')];
+const igPosts = [...document.querySelectorAll('.ig-post[data-ig-tag]')];
+
+if (igPills.length && igPosts.length) {
+  igPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const cat = pill.dataset.igCat;
+      igPills.forEach((p) => p.setAttribute('aria-pressed', String(p === pill)));
+
+      igPosts.forEach((post) => {
+        const show = cat === 'all' || post.dataset.igTag === cat;
+        post.hidden = !show;
+        if (show) {
+          if (G) {
+            G.fromTo(post, { y: 8, autoAlpha: 0.35 }, { y: 0, autoAlpha: 1, duration: 0.3, ease: 'power2.out', clearProps: 'transform,opacity,visibility' });
+          }
+          post.querySelectorAll('video').forEach(ensurePlay);
+        } else {
+          post.querySelectorAll('video').forEach((v) => v.pause());
+        }
+      });
+    });
+  });
+}
+
 // --------------------------------------------------------------------------
-// 6. CALCULADORA DA CADÊNCIA MODULAR + FAIXA SEMANAL
+// 8. CALCULADORA DA CADÊNCIA MODULAR + FAIXA SEMANAL
 // --------------------------------------------------------------------------
 const calcRoot = document.querySelector('[data-calc]');
 let chosenComboNote = '';
@@ -455,7 +555,7 @@ if (calcRoot) {
 }
 
 // --------------------------------------------------------------------------
-// 7. FORMULÁRIO DE 5 CAMPOS -> PRÉVIA LIMPA (SEM COLCHETES) -> WHATSAPP
+// 9. FORMULÁRIO DE 5 CAMPOS -> PRÉVIA LIMPA -> WHATSAPP
 // --------------------------------------------------------------------------
 const form = document.querySelector('form[data-whatsapp-form]');
 const previewBox = document.querySelector('[data-wa-preview]');

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Enzo Marinho — Sistema Visual "Fundo Croma" (v3 Mobile-First + Anti-Slop)
+   Enzo Marinho — Sistema Visual "Fundo Croma" (v4 Editorial + Multi-Formato)
    Paleta oficial da marca v3: Papel #F2EEE5 · Tinta #111218 · Azul Croma #2B3FE0
    Fontes locais (OFL): Archivo Tela + Archivo Texto + IBM Plex Mono
    ========================================================================== */
@@ -43,6 +43,7 @@
 :root {
   --studio: #0f1117;
   --studio-2: #161922;
+  --studio-3: #1c202c;
   --studio-line: rgba(242, 238, 229, 0.12);
   --studio-line-strong: rgba(242, 238, 229, 0.24);
 
@@ -254,16 +255,6 @@ ul, ol { padding: 0; list-style: none; }
   color: var(--paper);
   border-color: var(--ink);
 }
-.btn--ink {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
-}
-.btn--ink:hover {
-  background: var(--chroma);
-  border-color: var(--chroma);
-  color: var(--ink-inv);
-}
 .btn--sm { min-height: 40px; padding: 0.52rem 1rem; font-size: 0.86rem; }
 .btn--full { width: 100%; }
 
@@ -285,7 +276,7 @@ ul, ol { padding: 0; list-style: none; }
 .inline-link:hover { gap: 0.6rem; opacity: 0.88; }
 
 /* ==========================================================================
-   NAVEGAÇÃO ÚNICA E LIMPA (SEM BARRA SECUNDÁRIA ROUBANDO TELA NO MOBILE)
+   NAVEGAÇÃO ÚNICA E LIMPA
    ========================================================================== */
 .site-header {
   position: sticky;
@@ -325,7 +316,7 @@ ul, ol { padding: 0; list-style: none; }
   font-size: 0.88rem;
 }
 
-.site-nav__links { display: flex; align-items: center; gap: 1.5rem; }
+.site-nav__links { display: flex; align-items: center; gap: 1.4rem; }
 .site-nav__links a {
   font-size: 0.92rem;
   font-weight: 600;
@@ -358,7 +349,6 @@ ul, ol { padding: 0; list-style: none; }
   cursor: pointer;
 }
 
-/* Barra fina de progresso de leitura no rodapé do header (2px discretos) */
 .scroll-progress {
   position: absolute;
   left: 0;
@@ -394,74 +384,83 @@ ul, ol { padding: 0; list-style: none; }
   padding: 0.9rem 0;
   border-bottom: 1px solid var(--studio-line);
   font-family: var(--font-display);
-  font-size: 1.28rem;
+  font-size: 1.24rem;
   color: var(--ink-inv);
 }
 .mobile-menu__links a span { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted-inv); }
 
 /* ==========================================================================
-   1. HERO — ENXUTO, HUMANO E CABE NA PRIMEIRA DOBRA DO CELULAR
+   1. HERO — RETRATO INTEGRADO AO FUNDO ESCURO (ZERO CAIXA QUADRADA)
    ========================================================================== */
 .hero {
+  position: relative;
   background: var(--studio);
-  padding-block: clamp(2rem, 5vw, 4rem) clamp(2.5rem, 5.5vw, 4.25rem);
+  padding-block: clamp(2rem, 4.5vw, 3.6rem) 0;
+  overflow: hidden;
   scroll-margin-top: var(--nav-h);
 }
 .hero__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
-  gap: clamp(1.75rem, 4.5vw, 3.75rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: end;
 }
-.hero__copy { display: grid; gap: 1.15rem; align-content: center; }
+.hero__copy {
+  display: grid;
+  gap: 1.15rem;
+  align-content: center;
+  padding-bottom: clamp(2.5rem, 5vw, 4.25rem);
+  position: relative;
+  z-index: 2;
+}
 .hero__bio {
   font-size: clamp(1.02rem, 1.35vw, 1.16rem);
   line-height: 1.58;
   color: rgba(242, 238, 229, 0.86);
   max-width: 52ch;
 }
-.hero__note {
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.25rem;
   font-size: 0.88rem;
   color: var(--muted-inv);
 }
-.hero__note strong { color: var(--ink-inv); font-weight: 700; }
+.hero__meta strong { color: var(--ink-inv); font-weight: 700; }
 
-.hero__portrait {
+/* Foto recortada e fundida diretamente no #0f1117 — sem moldura, sem caixa */
+.hero__stage {
   position: relative;
-  max-width: 400px;
-  width: 100%;
-  justify-self: end;
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  background: var(--studio-2);
-  border: 1px solid var(--studio-line-strong);
-}
-.hero__portrait img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  object-position: 50% 20%;
-}
-.hero__portrait-bar {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.35rem 0.75rem;
-  padding: 0.8rem 1rem;
-  background: #0b0d12;
-  border-top: 1px solid var(--studio-line);
-  font-size: 0.82rem;
-  color: var(--muted-inv);
+  justify-content: flex-end;
+  align-items: flex-end;
+  pointer-events: none;
+  user-select: none;
 }
-.hero__portrait-bar strong { color: var(--ink-inv); font-weight: 700; }
+.hero__subject {
+  width: min(100%, 490px);
+  height: auto;
+  display: block;
+  transform-origin: bottom center;
+}
+.hero__stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 22%;
+  background: linear-gradient(to top, var(--studio) 0%, rgba(15, 17, 23, 0) 100%);
+  pointer-events: none;
+}
 
 /* ==========================================================================
-   FAIXA AZUL CONTÍNUA (GSAP — SEMPRE VIVA E REATIVA AO SCROLL)
+   FAIXA AZUL CONTÍNUA (GSAP — LOOP PIXEL-EXATO, NUNCA FICA VAZIA)
    ========================================================================== */
 .marquee {
+  position: relative;
+  z-index: 3;
   background: var(--chroma);
   color: var(--ink-inv);
-  padding-block: 0.82rem;
+  padding-block: 0.85rem;
   overflow: hidden;
   border-top: 1px solid rgba(242, 238, 229, 0.14);
   border-bottom: 1px solid rgba(242, 238, 229, 0.14);
@@ -496,7 +495,7 @@ ul, ol { padding: 0; list-style: none; }
 }
 
 /* ==========================================================================
-   2. PROVAS REAIS (CASO PHIL COM VÍDEO ANTES/DEPOIS + RESUMO VOTI -> /videos/)
+   2. PROVAS REAIS (CASO PHIL + RESUMO VOTI -> /videos/)
    ========================================================================== */
 .phil-grid {
   display: grid;
@@ -603,7 +602,7 @@ ul, ol { padding: 0; list-style: none; }
 .phil-quote blockquote { font-family: var(--font-display); font-size: clamp(1.06rem, 1.45vw, 1.24rem); line-height: 1.32; }
 .phil-quote figcaption { font-size: 0.84rem; color: var(--muted-inv); line-height: 1.48; }
 
-/* Card compacto da Voti + ponte direta para a página /videos/ */
+/* Card compacto da Voti + ponte direta para o portfólio completo /videos/ */
 .voti-bridge {
   margin-top: clamp(2.25rem, 4.5vw, 3.25rem);
   padding: clamp(1.35rem, 3vw, 2rem);
@@ -611,7 +610,7 @@ ul, ol { padding: 0; list-style: none; }
   background: var(--ink);
   color: var(--ink-inv);
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
   gap: clamp(1.25rem, 3vw, 2.5rem);
   align-items: center;
 }
@@ -634,7 +633,7 @@ ul, ol { padding: 0; list-style: none; }
 }
 .voti-thumbs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 6px;
 }
 .voti-thumbs img {
@@ -648,7 +647,7 @@ ul, ol { padding: 0; list-style: none; }
 .voti-bridge__hint { font-size: 0.82rem; color: var(--muted-inv); line-height: 1.42; }
 
 /* ==========================================================================
-   3. COMO A SEMANA FUNCIONA NA PRÁTICA (ROTINA + DIVISÃO + FILTRO FRANCO)
+   3. COMO A SEMANA FUNCIONA NA PRÁTICA
    ========================================================================== */
 .week-flow { position: relative; }
 .steps-connector {
@@ -782,7 +781,6 @@ ul, ol { padding: 0; list-style: none; }
 .plan-list li::before { content: "✓"; font-family: var(--font-mono); font-weight: 600; color: var(--chroma-bright); flex: none; }
 .plan-card__foot { margin-top: auto; padding-top: 0.4rem; }
 
-/* Calculadora modular */
 .calc-box {
   display: grid;
   gap: 0.8rem;
@@ -849,16 +847,46 @@ ul, ol { padding: 0; list-style: none; }
 }
 
 /* ==========================================================================
-   5. QUEM É O ENZO (ENXUTO E SEM REPETIR FOTO)
+   5. QUEM É O ENZO + ABA INTELIGENTE DO INSTAGRAM (@enzosmarinho)
    ========================================================================== */
 .about-compact {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(1.5rem, 4vw, 3.5rem);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 4vw, 3.25rem);
   align-items: start;
 }
 .about-compact__copy { display: grid; gap: 1rem; }
 .about-compact__copy p { font-size: 0.98rem; line-height: 1.62; color: #2b2924; }
+
+.smart-panel { display: grid; gap: 0.85rem; }
+.smart-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  border: 1px solid var(--paper-line);
+}
+.smart-tabs button {
+  min-height: 40px;
+  padding: 0.45rem 0.75rem;
+  border: 0;
+  border-radius: var(--r-xs);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.smart-tabs button[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--ink-inv);
+}
+.smart-tabs button[aria-selected="false"]:hover { color: var(--ink); }
+
+.smart-pane[hidden] { display: none; }
 
 .about-ledger {
   border-radius: var(--r-md);
@@ -877,6 +905,75 @@ ul, ol { padding: 0; list-style: none; }
 .about-ledger li:last-child { border-bottom: 0; }
 .about-ledger span { color: var(--muted); }
 .about-ledger strong { color: var(--ink); text-align: right; }
+
+/* Card tátil do Instagram dentro da aba inteligente da Home */
+.ig-mini {
+  border-radius: var(--r-md);
+  background: var(--studio);
+  color: var(--ink-inv);
+  border: 1px solid var(--ink);
+  padding: 1.1rem;
+  display: grid;
+  gap: 0.9rem;
+}
+.ig-mini__head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.ig-mini__avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border: 2px solid var(--chroma-bright);
+  flex: none;
+}
+.ig-mini__id { display: grid; gap: 2px; min-width: 0; }
+.ig-mini__handle { font-family: var(--font-mono); font-size: 0.86rem; font-weight: 600; color: var(--ink-inv); }
+.ig-mini__name { font-size: 0.8rem; color: var(--muted-inv); }
+.ig-mini__bio {
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: rgba(242, 238, 229, 0.88);
+  white-space: pre-line;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--r-xs);
+  background: var(--studio-2);
+  border: 1px solid var(--studio-line);
+}
+.ig-mini__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.ig-mini__tile {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-xs);
+  overflow: hidden;
+  background: #090b10;
+  border: 1px solid var(--studio-line);
+}
+.ig-mini__tile img,
+.ig-mini__tile video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+.ig-mini__tile img { z-index: 1; }
+.ig-mini__tile video { z-index: 2; }
+.ig-mini__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+}
 
 /* ==========================================================================
    6. DÚVIDAS RÁPIDAS (5 ITENS FECHADOS POR PADRÃO)
@@ -962,7 +1059,7 @@ ul, ol { padding: 0; list-style: none; }
 .form-status.is-err { color: #b42612; font-weight: 700; }
 
 /* ==========================================================================
-   PÁGINA DEDICADA /videos/ (PORTFÓLIO COMPLETO COM FILTRO POR TIPO)
+   PÁGINA DEDICADA /videos/ (PORTFÓLIO AMPLIADO EM 6 FORMATOS)
    ========================================================================== */
 .videos-hero {
   background: var(--studio);
@@ -996,7 +1093,7 @@ ul, ol { padding: 0; list-style: none; }
   border: 1px solid var(--studio-line-strong);
   background: transparent;
   color: var(--muted-inv);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
@@ -1013,13 +1110,15 @@ ul, ol { padding: 0; list-style: none; }
   display: grid;
   gap: 0.55rem;
   margin-bottom: 1.75rem;
-  max-width: 70ch;
+  max-width: 72ch;
 }
 .portfolio-group__head p { font-size: 0.95rem; color: var(--muted-inv); line-height: 1.58; }
 
 .reel-grid { display: grid; gap: 1.2rem; }
+.reel-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .reel-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .reel-grid--single { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); align-items: center; gap: 2rem; }
+.reel-grid + .reel-grid { margin-top: 1.2rem; }
 
 .reel-card {
   display: flex;
@@ -1045,6 +1144,7 @@ ul, ol { padding: 0; list-style: none; }
   margin-top: auto;
 }
 .reel-card--tall .reel-card__media { aspect-ratio: 9 / 14; }
+.reel-card--wide .reel-card__media { aspect-ratio: 16 / 9; }
 .reel-card__media img,
 .reel-card__media video {
   position: absolute;
@@ -1055,6 +1155,8 @@ ul, ol { padding: 0; list-style: none; }
   object-position: 50% 24%;
   transition: transform 420ms var(--ease);
 }
+.reel-card--wide .reel-card__media img,
+.reel-card--wide .reel-card__media video { object-position: 50% 50%; }
 .reel-card__media img { z-index: 1; }
 .reel-card__media video { z-index: 2; }
 .reel-card:hover .reel-card__media img,
@@ -1073,6 +1175,15 @@ ul, ol { padding: 0; list-style: none; }
 }
 .reel-card:hover .reel-card__foot { color: var(--ink-inv); background: rgba(43, 63, 224, 0.14); }
 
+.cc-note {
+  margin-top: 1.25rem;
+  font-size: 0.82rem;
+  color: var(--muted-inv);
+  line-height: 1.5;
+  max-width: 78ch;
+}
+.cc-note a { color: var(--chroma-bright); text-decoration: underline; }
+
 .videos-cta {
   padding: clamp(1.75rem, 4vw, 2.5rem);
   border-radius: var(--r-lg);
@@ -1083,6 +1194,243 @@ ul, ol { padding: 0; list-style: none; }
   max-width: 780px;
 }
 .videos-cta p { color: var(--muted); line-height: 1.58; }
+
+/* ==========================================================================
+   PÁGINA DEDICADA /perfil/ (SOBRE MIM + VITRINE DO INSTAGRAM @enzosmarinho)
+   ========================================================================== */
+.perfil-hero {
+  background: var(--studio);
+  padding-block: clamp(2rem, 4.5vw, 3.5rem) 0;
+  border-bottom: 1px solid var(--studio-line);
+  overflow: hidden;
+}
+.perfil-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: end;
+}
+.perfil-hero__copy {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: clamp(2rem, 4.5vw, 3.5rem);
+}
+.perfil-hero__stage {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+.perfil-hero__cutout {
+  width: min(100%, 400px);
+  height: auto;
+  display: block;
+}
+
+/* Vitrine interativa do Instagram @enzosmarinho */
+.ig-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+.ig-profile-card {
+  border-radius: var(--r-lg);
+  background: var(--studio-2);
+  border: 1px solid var(--studio-line-strong);
+  padding: clamp(1.25rem, 2.6vw, 1.75rem);
+  display: grid;
+  gap: 1.15rem;
+}
+.ig-profile-card__top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.ig-profile-card__avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border: 2px solid var(--chroma-bright);
+  flex: none;
+}
+.ig-profile-card__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  padding-block: 0.85rem;
+  border-top: 1px solid var(--studio-line);
+  border-bottom: 1px solid var(--studio-line);
+}
+.ig-stat { display: grid; gap: 2px; }
+.ig-stat strong {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--ink-inv);
+  font-variant-numeric: tabular-nums;
+}
+.ig-stat span { font-size: 0.76rem; color: var(--muted-inv); }
+
+.ig-bio-box {
+  font-size: 0.92rem;
+  line-height: 1.56;
+  color: rgba(242, 238, 229, 0.9);
+  white-space: pre-line;
+}
+.ig-snapshot-note {
+  font-size: 0.78rem;
+  color: var(--muted-inv);
+  line-height: 1.45;
+}
+
+.ig-feed-panel { display: grid; gap: 1rem; }
+.ig-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.ig-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.ig-post {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: var(--studio-2);
+  border: 1px solid var(--studio-line);
+  transition: border-color 160ms ease, transform 180ms var(--ease);
+}
+.ig-post[hidden] { display: none; }
+.ig-post:hover { border-color: var(--chroma-bright); transform: translateY(-2px); }
+.ig-post__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: #090b10;
+  overflow: hidden;
+}
+.ig-post__media img,
+.ig-post__media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+.ig-post__media img { z-index: 1; }
+.ig-post__media video { z-index: 2; }
+.ig-post__text-cover {
+  position: absolute;
+  inset: 0;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--studio-3);
+  color: var(--ink-inv);
+}
+.ig-post__text-cover span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--chroma-bright);
+}
+.ig-post__text-cover strong {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  line-height: 1.18;
+}
+.ig-post__cap {
+  padding: 0.65rem 0.75rem;
+  display: grid;
+  gap: 2px;
+  font-size: 0.8rem;
+  border-top: 1px solid var(--studio-line);
+}
+.ig-post__cap strong { color: var(--ink-inv); font-size: 0.84rem; line-height: 1.28; }
+.ig-post__cap span { color: var(--muted-inv); font-size: 0.75rem; }
+
+/* Linha do tempo e setup real em /perfil/ */
+.timeline-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.timeline-card {
+  padding: 1.35rem 1.3rem;
+  border-radius: var(--r-md);
+  background: var(--paper);
+  border: 1px solid var(--paper-line);
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+}
+.timeline-card__date {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--chroma);
+}
+.timeline-card p { font-size: 0.92rem; color: var(--muted); line-height: 1.54; }
+
+.setup-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+}
+.setup-photo {
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--paper-line-strong);
+  background: var(--ink);
+}
+.setup-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.setup-photo figcaption {
+  padding: 0.75rem 1rem;
+  font-size: 0.82rem;
+  color: var(--muted-inv);
+  background: var(--ink);
+}
+
+.channels-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+/* ==========================================================================
+   PÁGINA /work/ (PLAYERS DE PODCAST EM ÁUDIO + CLIPES VERTICAIS)
+   ========================================================================== */
+.work-player {
+  border-radius: var(--r-md);
+  background: var(--studio-2);
+  border: 1px solid var(--studio-line);
+  padding: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+.work-player video {
+  width: 100%;
+  border-radius: var(--r-xs);
+  background: #000;
+}
+.work-player__meta { font-size: 0.85rem; color: var(--muted-inv); }
+.work-verticals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.work-verticals video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--r-xs);
+  background: #000;
+}
 
 /* ==========================================================================
    RODAPÉ COMPACTO & BARRA MOBILE
@@ -1145,8 +1493,16 @@ ul, ol { padding: 0; list-style: none; }
   .about-compact,
   .funnel-grid,
   .section-header--split,
-  .reel-grid--single { grid-template-columns: 1fr; }
-  .hero__portrait { justify-self: start; max-width: 340px; }
+  .reel-grid--single,
+  .perfil-hero__grid,
+  .ig-showcase,
+  .setup-grid { grid-template-columns: 1fr; }
+  .hero__copy { padding-bottom: 0; }
+  .hero__stage { justify-content: center; }
+  .hero__subject { width: min(82%, 340px); }
+  .perfil-hero__copy { padding-bottom: 0; }
+  .perfil-hero__stage { justify-content: center; }
+  .perfil-hero__cutout { width: min(76%, 300px); }
   .voti-bridge__action { padding-left: 0; border-left: 0; padding-top: 1rem; border-top: 1px solid var(--studio-line); }
   .plans-grid { grid-template-columns: 1fr; max-width: 600px; }
   .steps-connector { display: none; }
@@ -1159,7 +1515,11 @@ ul, ol { padding: 0; list-style: none; }
   .routine-grid,
   .roles-split,
   .pricing-rules,
-  .reel-grid--3 { grid-template-columns: 1fr; }
+  .reel-grid--2,
+  .reel-grid--3,
+  .timeline-list,
+  .work-verticals { grid-template-columns: 1fr; }
+  .ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mobile-dock { display: block; }
   .site-footer { padding-bottom: 5rem; }
 }
@@ -1168,12 +1528,12 @@ ul, ol { padding: 0; list-style: none; }
   .qual-form,
   .form-actions { grid-template-columns: 1fr; }
   .btn-row { flex-direction: column; align-items: stretch; }
-  .hero { padding-block: 1.5rem 2rem; }
-  .hero__portrait { max-width: 100%; }
-  .hero__portrait img { aspect-ratio: 4 / 3; }
+  .hero { padding-top: 1.5rem; }
+  .hero__subject { width: min(88%, 310px); }
   .about-ledger li { flex-direction: column; gap: 2px; }
   .about-ledger strong { text-align: left; }
   .calc-presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .voti-thumbs { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 380px) {

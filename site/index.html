@@ -9,7 +9,7 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://enzosmarinho.github.io/">
   <meta property="og:title" content="Enzo Marinho | Editor e diretor de vídeo para postar toda semana">
-  <meta property="og:description" content="Você grava no celular, eu dirijo e edito remoto. Veja o caso Phil, os 98 vídeos da Voti e os preços abertos.">
+  <meta property="og:description" content="Você grava no celular, eu dirijo e edito remoto. Veja o caso Phil, 22 vídeos no portfólio, meu Instagram e os preços abertos.">
   <meta property="og:image" content="https://enzosmarinho.github.io/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -36,7 +36,12 @@
       "addressCountry": "BR"
     },
     "email": "enzosmarinho@hotmail.com",
-    "sameAs": ["https://www.instagram.com/enzosmarinho/"],
+    "sameAs": [
+      "https://www.instagram.com/enzosmarinho/",
+      "https://www.youtube.com/@enzosmarinho",
+      "https://www.tiktok.com/@enzosmarinho",
+      "https://www.linkedin.com/in/enzosmarinho/"
+    ],
     "founder": {
       "@type": "Person",
       "name": "Enzo Marinho",
@@ -48,9 +53,6 @@
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- =====================================================================
-       NAVEGAÇÃO ÚNICA
-       ===================================================================== -->
   <header class="site-header">
     <div class="wrap site-nav__inner">
       <a class="brand-mark" href="#hero" aria-label="Enzo Marinho, início">
@@ -61,9 +63,8 @@
       <nav class="site-nav__links" aria-label="Navegação principal">
         <a href="#provas">Provas</a>
         <a href="videos/">Vídeos</a>
-        <a href="#como">Como funciona</a>
+        <a href="perfil/">Meu perfil</a>
         <a href="#precos">Preços</a>
-        <a href="#sobre">Sobre</a>
         <a class="site-nav__lang" href="work/" hreflang="en" lang="en">EN</a>
       </nav>
 
@@ -83,10 +84,9 @@
   <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
     <nav class="mobile-menu__links" aria-label="Menu mobile">
       <a href="#provas">Provas <span>01</span></a>
-      <a href="videos/">Vídeos (portfólio) <span>02</span></a>
-      <a href="#como">Como funciona <span>03</span></a>
+      <a href="videos/">Portfólio (22 vídeos) <span>02</span></a>
+      <a href="perfil/">Sobre mim e Instagram <span>03</span></a>
       <a href="#precos">Preços e calculadora <span>04</span></a>
-      <a href="#sobre">Sobre <span>05</span></a>
       <a href="work/" hreflang="en" lang="en">English (/work) <span>EN</span></a>
     </nav>
     <a class="btn btn--primary btn--full" href="#diagnostico">Quero o Diagnóstico</a>
@@ -94,12 +94,12 @@
 
   <main id="conteudo">
     <!-- ===================================================================
-         1. HERO — ENXUTO, DIRETO E CABE NA PRIMEIRA DOBRA NO CELULAR
+         1. HERO — RETRATO FUNDIDO NO FUNDO ESCURO (SEM CAIXA QUADRADA)
          =================================================================== -->
     <section class="hero" id="hero" aria-labelledby="hero-h">
       <div class="wrap hero__grid">
         <div class="hero__copy">
-          <p class="eyebrow hero-enter">Enzo Marinho · Editor de vídeo · Atendimento online</p>
+          <p class="eyebrow hero-enter">Enzo Marinho · Araçatuba, SP · Atendimento online</p>
 
           <h1 class="display-h1 hero-enter" id="hero-h">
             Você grava no celular. Eu <span class="text-chroma">dirijo e edito</span> toda semana.
@@ -116,40 +116,30 @@
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
-            <a class="btn btn--ghost-dark" href="videos/">Ver vídeos</a>
+            <a class="btn btn--ghost-dark" href="videos/">Ver portfólio (22 vídeos)</a>
           </div>
 
-          <p class="hero__note hero-enter">
-            Diagnóstico por <strong data-preco-diagnostico>R$ 350</strong>, 100% abatido se você fechar plano em até 15 dias.
-          </p>
+          <div class="hero__meta hero-enter">
+            <span>Diagnóstico por <strong data-preco-diagnostico>R$ 350</strong> (100% abatido no plano em 15 dias)</span>
+            <span>98 vídeos produzidos na Voti (CLT)</span>
+          </div>
         </div>
 
-        <figure class="hero__portrait hero-enter">
+        <div class="hero__stage">
           <img
-            src="media/enzo-perfil.jpg"
+            class="hero__subject"
+            src="media/enzo-hero-blend.webp"
             alt="Enzo Marinho, editor e diretor de vídeo"
             width="800"
             height="800"
             fetchpriority="high">
-          <figcaption class="hero__portrait-bar">
-            <strong>Enzo Marinho · Araçatuba, SP</strong>
-            <span>98 vídeos produzidos na Voti (CLT)</span>
-          </figcaption>
-        </figure>
+        </div>
       </div>
     </section>
 
-    <!-- Faixa azul viva em GSAP (reativa ao scroll) -->
+    <!-- Faixa azul contínua (clonada dinamicamente em JS para nunca ficar vazia) -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
-        <div class="marquee__group">
-          <span class="marquee__item">Você grava no celular</span>
-          <span class="marquee__item">Direção remota</span>
-          <span class="marquee__item">Edição toda semana</span>
-          <span class="marquee__item">Leitura em 7 dias</span>
-          <span class="marquee__item">98 vídeos na Voti</span>
-          <span class="marquee__item">Caso Phil: 2.318 views</span>
-        </div>
         <div class="marquee__group">
           <span class="marquee__item">Você grava no celular</span>
           <span class="marquee__item">Direção remota</span>
@@ -162,7 +152,7 @@
     </div>
 
     <!-- ===================================================================
-         2. PROVAS REAIS (CASO PHIL + RESUMO VOTI -> LINK PARA /videos/)
+         2. PROVAS REAIS (CASO PHIL + PONTE PARA OS 22 VÍDEOS EM /videos/)
          =================================================================== -->
     <section class="band band--paper" id="provas" aria-labelledby="provas-h">
       <div class="wrap">
@@ -244,34 +234,35 @@
           </div>
         </div>
 
-        <!-- Bloco compacto da Voti + ponte direta para a página /videos/ -->
+        <!-- Bloco da Voti + ponte para os 22 vídeos em /videos/ -->
         <div class="voti-bridge" data-reveal>
           <div class="voti-bridge__copy">
             <h3 class="display-h3">E em rotina semanal de empresa: <span data-count="98">98</span> vídeos na Voti</h3>
             <div class="voti-bridge__stats">
               <span>Fev/2025 a Jul/2026 (CLT)</span>
               <span>127 publicações</span>
-              <span>98 vídeos sobre dor de lojista</span>
+              <span>98 vídeos no feed</span>
             </div>
             <p>
-              Antes de eu entrar na Voti, o perfil seguia uma linha institucional sem vídeo no feed. No período, coloquei 98 vídeos no ar falando de problemas reais de loja, como estoque furado, computador roubado e internet caída. Depois que saí, o perfil voltou a publicar imagem parada e carrossel. Segundo meu chefe na época, revendas deram retorno sobre os vídeos, mas não tenho esse número anotado.
+              Antes de eu entrar na Voti, o perfil seguia uma linha institucional sem vídeo no feed. No período, coloquei 98 vídeos no ar entre dores de lojista, filmes curtos com personagens, demonstrações de sistema e visitas em loja. Depois que saí, o perfil voltou a publicar imagem parada e carrossel. Segundo meu chefe na época, revendas deram retorno sobre os vídeos, mas não tenho esse número anotado.
             </p>
           </div>
 
           <div class="voti-bridge__action">
             <div class="voti-thumbs" aria-hidden="true">
               <img src="media/voti-DbJTDW5IQRy-360.webp" alt="" width="360" height="640" loading="lazy">
+              <img src="media/voti-DSldztZCA9P.webp" alt="" width="360" height="640" loading="lazy">
+              <img src="media/work-vert-g.webp" alt="" width="360" height="640" loading="lazy">
               <img src="media/santa-360.webp" alt="" width="360" height="450" loading="lazy">
-              <img src="media/gta-capa-720.webp" alt="" width="720" height="900" loading="lazy">
             </div>
             <a class="btn btn--primary btn--full" href="videos/">
-              Ver os 8 vídeos no portfólio
+              Abrir portfólio completo (22 vídeos)
               <svg class="arrow-right" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
             <p class="voti-bridge__hint">
-              Os 3 Reels da Voti, Santa Tattoo, o caso Phil e vídeos do meu perfil separados por tipo.
+              Filmes curtos, dores de negócio, podcast com grafismo, visitas em campo, Santa Tattoo, Phil e meu perfil filtrados por formato.
             </p>
           </div>
         </div>
@@ -279,7 +270,7 @@
     </section>
 
     <!-- ===================================================================
-         3. COMO A SEMANA FUNCIONA NA PRÁTICA (SUBSTITUI 4 PASSOS + TABELA)
+         3. COMO A SEMANA FUNCIONA NA PRÁTICA
          =================================================================== -->
     <section class="band band--paper-alt" id="como" aria-labelledby="como-h">
       <div class="wrap">
@@ -467,7 +458,7 @@
     </section>
 
     <!-- ===================================================================
-         5. QUEM É O ENZO (ENXUTO, SEM FOTO REPETIDA)
+         5. QUEM É O ENZO + ABA INTELIGENTE DO INSTAGRAM (@enzosmarinho)
          =================================================================== -->
     <section class="band band--paper-alt" id="sobre" aria-labelledby="sobre-h">
       <div class="wrap about-compact" data-reveal>
@@ -479,21 +470,73 @@
           <p>
             Edito principalmente no <strong>CapCut</strong> e uso o <strong>DaVinci Resolve</strong> de forma limitada (não alego Premiere nem After Effects). Uso ferramentas e IA no bastidor para agilizar pesquisa, transcrição, organização e leitura de números, mas toda escolha criativa e o acabamento final passam por mim.
           </p>
-          <div>
+          <div class="btn-row">
+            <a class="btn btn--ghost-light btn--sm" href="perfil/">
+              Ver minha página e meu Instagram
+              <svg class="arrow-right" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
             <a class="inline-link" href="https://www.instagram.com/enzosmarinho/" target="_blank" rel="noopener">
-              Ver bastidores no Instagram @enzosmarinho
-              <span aria-hidden="true">↗</span>
+              Abrir @enzosmarinho <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
 
-        <ul class="about-ledger" aria-label="Resumo prático">
-          <li><span>Cidade</span><strong>Araçatuba, SP (online)</strong></li>
-          <li><span>Formação</span><strong>Publicidade e Propaganda, UniSALESIANO</strong></li>
-          <li><span>Experiência CLT</span><strong>Voti (fev/2025 a jul/2026)</strong></li>
-          <li><span>Ferramentas</span><strong>CapCut · DaVinci (limitado)</strong></li>
-          <li><span>Atendimento</span><strong>MEI · Brasil todo</strong></li>
-        </ul>
+        <div class="smart-panel" data-tab-group>
+          <div class="smart-tabs" role="tablist" aria-label="Alternar entre ficha rápida e prévia do Instagram">
+            <button type="button" role="tab" id="tab-ig" aria-controls="pane-ig" aria-selected="true">Meu Instagram @enzosmarinho</button>
+            <button type="button" role="tab" id="tab-ficha" aria-controls="pane-ficha" aria-selected="false">Resumo técnico</button>
+          </div>
+
+          <div class="smart-pane" id="pane-ig" role="tabpanel" aria-labelledby="tab-ig">
+            <div class="ig-mini">
+              <div class="ig-mini__head">
+                <img class="ig-mini__avatar" src="media/enzo-perfil.jpg" alt="Foto de Enzo Marinho" width="54" height="54" loading="lazy">
+                <div class="ig-mini__id">
+                  <span class="ig-mini__handle">@enzosmarinho</span>
+                  <span class="ig-mini__name">Enzo Marinho · Editor de vídeo</span>
+                </div>
+              </div>
+
+              <div class="ig-mini__bio">Edito e dirijo vídeo pra quem posta toda semana
+Negócios, canais e podcasts
+Mostro como faço, com jogo, IA e tecnologia
+Orçamento no direct
+💍</div>
+
+              <div class="ig-mini__grid">
+                <a class="ig-mini__tile" href="https://www.instagram.com/enzosmarinho/reel/Df2IeWSROW5/" target="_blank" rel="noopener" aria-label="Ver Reel GTA 6 no Instagram">
+                  <img src="media/gta-capa-720.webp" alt="GTA 6 vai mexer com você" width="360" height="450" loading="lazy">
+                  <video data-src="media/gta.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+                </a>
+                <a class="ig-mini__tile" href="https://www.instagram.com/enzosmarinho/reel/DeLI5kSROW3/" target="_blank" rel="noopener" aria-label="Ver Reel sobre travar na câmera no Instagram">
+                  <img src="media/vergonha-360.webp" alt="Travado na frente da câmera" width="360" height="450" loading="lazy">
+                  <video data-src="media/vergonha.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+                </a>
+                <a class="ig-mini__tile" href="https://www.instagram.com/enzosmarinho/reel/DeNi8nMxHRd/" target="_blank" rel="noopener" aria-label="Ver análise do vídeo de corda no Instagram">
+                  <img src="media/corda-360.webp" alt="O que me prendeu num vídeo de corda" width="360" height="450" loading="lazy">
+                  <video data-src="media/corda.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+                </a>
+              </div>
+
+              <div class="ig-mini__foot">
+                <a class="btn btn--primary btn--sm" href="perfil/">Explorar meu perfil</a>
+                <a class="inline-link" style="color: var(--chroma-bright);" href="https://www.instagram.com/enzosmarinho/" target="_blank" rel="noopener">Ir ao Instagram ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="smart-pane" id="pane-ficha" role="tabpanel" aria-labelledby="tab-ficha" hidden>
+            <ul class="about-ledger" aria-label="Resumo prático">
+              <li><span>Cidade</span><strong>Araçatuba, SP (online)</strong></li>
+              <li><span>Formação</span><strong>Publicidade e Propaganda, UniSALESIANO</strong></li>
+              <li><span>Experiência CLT</span><strong>Voti (fev/2025 a jul/2026)</strong></li>
+              <li><span>Ferramentas</span><strong>CapCut · DaVinci (limitado)</strong></li>
+              <li><span>Atendimento</span><strong>MEI · Brasil todo</strong></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -651,7 +694,8 @@
           <span>Enzo Marinho</span>
         </a>
         <div class="footer-links">
-          <a href="videos/">Vídeos</a>
+          <a href="videos/">Vídeos (22)</a>
+          <a href="perfil/">Meu perfil</a>
           <a href="#precos">Preços</a>
           <a href="https://www.instagram.com/enzosmarinho/" target="_blank" rel="noopener">Instagram @enzosmarinho</a>
           <a href="mailto:enzosmarinho@hotmail.com">enzosmarinho@hotmail.com</a>
