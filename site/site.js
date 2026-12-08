@@ -1,12 +1,5 @@
 /* ==========================================================================
-   Enzo Marinho — site.js (v2.3 GSAP Motion + Vídeo Antes/Depois Real)
-   1. Configuração única (WhatsApp + preço único do Diagnóstico + fórmula v5)
-   2. Coreografia GSAP: Hero, Marquee reativo ao scroll, Reveals, Barras, Contadores
-   3. Micro-interações: Botões magnéticos, Tilt 3D + Spotlight, Parallax suave
-   4. Vídeos mudos em loop garantido (desktop, mobile e Windows reduced-motion)
-   5. Switch Antes vs. Depois no Caso Phil (ambos em vídeo real)
-   6. Calculadora interativa da Cadência Modular + grade semanal elástica
-   7. Formulário de qualificação com prévia ao vivo -> WhatsApp + Copiar texto
+   Enzo Marinho — site.js (v3 Mobile-First + GSAP Limpo + Portfólio /videos/)
    ========================================================================== */
 
 const CONFIG = {
@@ -24,11 +17,10 @@ document.querySelectorAll('[data-preco-diagnostico]').forEach((el) => {
   el.textContent = brl(CONFIG.precoDiagnostico);
 });
 
-const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 const G = window.gsap || null;
 
 // --------------------------------------------------------------------------
-// 1. MENU MOBILE E BARRA FLUTUANTE
+// 1. MENU MOBILE, BARRA DE PROGRESSO FINA E DOCK MOBILE
 // --------------------------------------------------------------------------
 const navToggle = document.querySelector('[data-nav-toggle]');
 const mobileMenu = document.querySelector('[data-mobile-menu]');
@@ -68,30 +60,21 @@ if (mobileDock && heroEl && 'IntersectionObserver' in window) {
 }
 
 // --------------------------------------------------------------------------
-// 2. COREOGRAFIA GSAP: HERO + MARQUEE REATIVO + REVEALS + BARRAS + CONTADORES
+// 2. ANIMAÇÕES GSAP LIMPAS (MARQUEE VIVO, ENTRADAS, LINHA, BARRAS, CONTADORES)
 // --------------------------------------------------------------------------
 let marqueeTween = null;
 
 if (G) {
-  // 2.1 Entrada coreografada do Hero
   const heroItems = document.querySelectorAll('.hero-enter');
   if (heroItems.length) {
     G.fromTo(
       heroItems,
-      { y: 24, autoAlpha: 0 },
-      { y: 0, autoAlpha: 1, duration: 0.72, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity,visibility' }
-    );
-  }
-  const heroMonitor = document.querySelector('.hero__stage .monitor');
-  if (heroMonitor) {
-    G.fromTo(
-      heroMonitor,
-      { scale: 0.94, rotation: -1.2 },
-      { scale: 1, rotation: 0, duration: 0.9, ease: 'power3.out', clearProps: 'transform' }
+      { y: 18, autoAlpha: 0 },
+      { y: 0, autoAlpha: 1, duration: 0.62, stagger: 0.07, ease: 'power3.out', clearProps: 'transform,opacity,visibility' }
     );
   }
 
-  // 2.2 Marquee azul-croma contínuo em GSAP (nunca congela no Windows + acelera no scroll)
+  // Faixa azul contínua em GSAP (nunca trava no Windows + acelera suave no scroll)
   const marqueeTrack = document.querySelector('.marquee__track');
   const marqueeWrap = document.querySelector('.marquee');
   if (marqueeTrack) {
@@ -102,12 +85,12 @@ if (G) {
       repeat: -1,
     });
     if (marqueeWrap) {
-      marqueeWrap.addEventListener('mouseenter', () => G.to(marqueeTween, { timeScale: 0.25, duration: 0.45, ease: 'power2.out' }));
-      marqueeWrap.addEventListener('mouseleave', () => G.to(marqueeTween, { timeScale: 1, duration: 0.55, ease: 'power2.out' }));
+      marqueeWrap.addEventListener('mouseenter', () => G.to(marqueeTween, { timeScale: 0.25, duration: 0.4, ease: 'power2.out' }));
+      marqueeWrap.addEventListener('mouseleave', () => G.to(marqueeTween, { timeScale: 1, duration: 0.5, ease: 'power2.out' }));
     }
   }
 
-  // 2.3 Entradas escalonadas por corte seco nas seções abaixo da dobra
+  // Entradas limpas ao rolar
   const revealNodes = [...document.querySelectorAll('[data-reveal]')];
   if (revealNodes.length && 'IntersectionObserver' in window) {
     const rio = new IntersectionObserver((entries) => {
@@ -115,52 +98,51 @@ if (G) {
       if (!entering.length) return;
       G.to(entering, {
         y: 0,
-        scale: 1,
         autoAlpha: 1,
-        duration: 0.65,
-        stagger: 0.08,
+        duration: 0.56,
+        stagger: 0.07,
         ease: 'power3.out',
         clearProps: 'transform,opacity,visibility',
       });
       entering.forEach((el) => rio.unobserve(el));
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    }, { rootMargin: '0px 0px -5% 0px', threshold: 0.05 });
 
     revealNodes.forEach((el) => {
-      if (el.getBoundingClientRect().top > window.innerHeight * 0.95) {
-        G.set(el, { y: 28, scale: 0.985, autoAlpha: 0 });
+      if (el.getBoundingClientRect().top > window.innerHeight * 0.94) {
+        G.set(el, { y: 22, autoAlpha: 0 });
         rio.observe(el);
       }
     });
   }
 
-  // 2.4 Linha conectora dos 4 passos desenhando da esquerda para a direita
+  // Linha conectora da semana
   const stepsLine = document.querySelector('[data-steps-line]');
   if (stepsLine && 'IntersectionObserver' in window) {
     G.set(stepsLine, { scaleX: 0 });
     const lio = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting) {
-        G.to(stepsLine, { scaleX: 1, duration: 0.95, ease: 'power3.out' });
+        G.to(stepsLine, { scaleX: 1, duration: 0.85, ease: 'power3.out' });
         lio.disconnect();
       }
     }, { threshold: 0.25 });
     lio.observe(stepsLine);
   }
 
-  // 2.5 Barras do Caso Phil crescendo com GSAP
+  // Barras do Caso Phil crescendo ao entrar na tela
   const barsWrap = document.querySelector('.metric-bars');
   if (barsWrap && 'IntersectionObserver' in window) {
     const fills = barsWrap.querySelectorAll('.metric-bar__fill');
     G.set(fills, { scaleX: 0 });
     const bio = new IntersectionObserver((entries) => {
       if (entries[0].isIntersecting) {
-        G.to(fills, { scaleX: 1, duration: 0.95, stagger: 0.14, ease: 'power3.out' });
+        G.to(fills, { scaleX: 1, duration: 0.85, stagger: 0.14, ease: 'power3.out' });
         bio.disconnect();
       }
-    }, { threshold: 0.3 });
+    }, { threshold: 0.25 });
     bio.observe(barsWrap);
   }
 
-  // 2.6 Contadores numéricos reais (2.318, 127, 98)
+  // Contadores reais (2.318 views, 98 vídeos)
   const countEls = [...document.querySelectorAll('[data-count]')];
   if (countEls.length && 'IntersectionObserver' in window) {
     const cio = new IntersectionObserver((entries) => {
@@ -172,7 +154,7 @@ if (G) {
         const obj = { val: 0 };
         G.to(obj, {
           val: target,
-          duration: 0.95,
+          duration: 0.85,
           ease: 'power3.out',
           onUpdate: () => {
             el.textContent = Math.round(obj.val).toLocaleString('pt-BR') + suffix;
@@ -185,59 +167,30 @@ if (G) {
   }
 }
 
-// --------------------------------------------------------------------------
-// 3. RÉGUA DE CAPÍTULOS + MARQUEE SPEED + PARALLAX + BOTÕES MAGNÉTICOS + TILT 3D
-// --------------------------------------------------------------------------
-const railFill = document.querySelector('[data-rail-fill]');
-const railChapters = [...document.querySelectorAll('[data-chap]')];
-const parallaxEls = [...document.querySelectorAll('[data-parallax]')];
-
+// Barra fina de progresso + aceleração suave do marquee no scroll
+const scrollBar = document.querySelector('[data-scroll-progress]');
 let lastScrollY = window.scrollY;
-let scrollBoostTimeout = null;
+let boostTimer = null;
 let scrollTicking = false;
 
 const onScroll = () => {
   scrollTicking = false;
-  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-  const pct = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-  if (railFill) railFill.style.width = `${(pct * 100).toFixed(2)}%`;
-
-  if (railChapters.length) {
-    let currentId = railChapters[0].dataset.chap;
-    const probeY = window.scrollY + window.innerHeight * 0.34;
-    railChapters.forEach((chap) => {
-      const sec = document.getElementById(chap.dataset.chap);
-      if (sec && sec.offsetTop <= probeY) currentId = chap.dataset.chap;
-    });
-    railChapters.forEach((chap) => chap.classList.toggle('is-active', chap.dataset.chap === currentId));
+  if (scrollBar) {
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    scrollBar.style.width = `${(Math.min(1, Math.max(0, window.scrollY / max)) * 100).toFixed(2)}%`;
   }
-
-  // Acelera suavemente o marquee conforme a velocidade do scroll
   if (G && marqueeTween) {
     const delta = Math.abs(window.scrollY - lastScrollY);
     if (delta > 3) {
-      const boost = Math.min(3.2, 1 + delta * 0.045);
-      G.to(marqueeTween, { timeScale: boost, duration: 0.18, overwrite: 'auto' });
-      clearTimeout(scrollBoostTimeout);
-      scrollBoostTimeout = setTimeout(() => {
-        G.to(marqueeTween, { timeScale: 1, duration: 0.75, ease: 'power2.out', overwrite: 'auto' });
+      const boost = Math.min(2.8, 1 + delta * 0.04);
+      G.to(marqueeTween, { timeScale: boost, duration: 0.16, overwrite: 'auto' });
+      clearTimeout(boostTimer);
+      boostTimer = setTimeout(() => {
+        G.to(marqueeTween, { timeScale: 1, duration: 0.65, ease: 'power2.out', overwrite: 'auto' });
       }, 120);
     }
   }
   lastScrollY = window.scrollY;
-
-  // Parallax macio no desktop
-  if (window.innerWidth >= 1080) {
-    const vh = window.innerHeight;
-    parallaxEls.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.bottom > 0 && rect.top < vh) {
-        const offset = ((rect.top + rect.height * 0.5) / vh - 0.5) * 18;
-        if (G) G.to(el, { y: offset, duration: 0.35, ease: 'power2.out', overwrite: 'auto' });
-        else el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
-      }
-    });
-  }
 };
 
 window.addEventListener('scroll', () => {
@@ -248,56 +201,8 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 onScroll();
 
-if (finePointer.matches) {
-  // Luz de estúdio no Hero
-  if (heroEl) {
-    heroEl.addEventListener('pointermove', (e) => {
-      const r = heroEl.getBoundingClientRect();
-      heroEl.style.setProperty('--hx', `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
-      heroEl.style.setProperty('--hy', `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
-    });
-  }
-
-  // Spotlight nos cards escuros
-  document.querySelectorAll('[data-spotlight]').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(0)}px`);
-      card.style.setProperty('--my', `${(e.clientY - r.top).toFixed(0)}px`);
-    });
-  });
-
-  if (G) {
-    // Botões magnéticos sutis nos CTAs principais
-    document.querySelectorAll('.btn--primary').forEach((btn) => {
-      btn.addEventListener('pointermove', (e) => {
-        const r = btn.getBoundingClientRect();
-        const x = ((e.clientX - r.left) / r.width - 0.5) * 11;
-        const y = ((e.clientY - r.top) / r.height - 0.5) * 7;
-        G.to(btn, { x, y, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
-      });
-      btn.addEventListener('pointerleave', () => {
-        G.to(btn, { x: 0, y: 0, duration: 0.55, ease: 'elastic.out(1, 0.45)', overwrite: 'auto' });
-      });
-    });
-
-    // Tilt 3D super discreto nos cards de vídeo
-    document.querySelectorAll('.reel-card').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        const rx = -((e.clientY - r.top) / r.height - 0.5) * 4.5;
-        const ry = ((e.clientX - r.left) / r.width - 0.5) * 4.5;
-        G.to(card, { rotationX: rx, rotationY: ry, y: -5, duration: 0.28, ease: 'power2.out', overwrite: 'auto' });
-      });
-      card.addEventListener('pointerleave', () => {
-        G.to(card, { rotationX: 0, rotationY: 0, y: 0, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
-      });
-    });
-  }
-}
-
 // --------------------------------------------------------------------------
-// 4. VÍDEOS MUDOS EM LOOP GARANTIDO (DESKTOP, MOBILE E WINDOWS REDUCED-MOTION)
+// 3. VÍDEOS MUDOS EM LOOP GARANTIDO (CARREGAMENTO INTELIGENTE NO MOBILE)
 // --------------------------------------------------------------------------
 const videos = [...document.querySelectorAll('video')];
 const pauseButtons = [...document.querySelectorAll('[data-pause-previews]')];
@@ -310,6 +215,12 @@ const ensurePlay = (vid) => {
     const isBeforeMode = philWrap.classList.contains('is-before');
     const isBeforeVid = vid.classList.contains('phil-frame__before');
     if (isBeforeMode !== isBeforeVid) return;
+  }
+  const group = vid.closest('.portfolio-group');
+  if (group && group.hidden) return;
+
+  if (!vid.getAttribute('src') && vid.dataset.src) {
+    vid.src = vid.dataset.src;
   }
   vid.defaultMuted = true;
   vid.muted = true;
@@ -343,7 +254,7 @@ videos.forEach((v) => {
   v.playsInline = true;
   v.addEventListener('loadeddata', () => ensurePlay(v));
   v.addEventListener('canplay', () => ensurePlay(v));
-  ensurePlay(v);
+  if (v.getAttribute('src')) ensurePlay(v);
 });
 
 if (videos.length && 'IntersectionObserver' in window) {
@@ -352,7 +263,7 @@ if (videos.length && 'IntersectionObserver' in window) {
       if (isIntersecting) ensurePlay(target);
       else target.pause();
     });
-  }, { rootMargin: '250px 0px' });
+  }, { rootMargin: '260px 0px' });
   videos.forEach((v) => vio.observe(v));
 }
 
@@ -365,13 +276,11 @@ pauseButtons.forEach((btn) => btn.addEventListener('click', () => setGlobalPause
 syncGlobalButtons();
 
 // --------------------------------------------------------------------------
-// 5. SWITCH INTERATIVO ANTES VS. DEPOIS (AMBOS COM VÍDEO REAL EM LOOP)
+// 4. SWITCH ANTES VS. DEPOIS NO CASO PHIL (DOIS VÍDEOS REAIS)
 // --------------------------------------------------------------------------
-const philFrame = document.querySelector('[data-phil-frame]');
-if (philFrame) {
+document.querySelectorAll('[data-phil-frame]').forEach((philFrame) => {
   const btns = [...philFrame.querySelectorAll('[data-phil-mode]')];
-  const layerA = philFrame.querySelector('[data-phil-layer-a]');
-  const layerB = philFrame.querySelector('[data-phil-layer-b]');
+  const caption = philFrame.querySelector('[data-phil-caption]');
   const beforeVid = philFrame.querySelector('video.phil-frame__before');
   const afterVid = philFrame.querySelector('video:not(.phil-frame__before)');
 
@@ -381,31 +290,10 @@ if (philFrame) {
       philFrame.classList.toggle('is-before', isBefore);
       btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
 
-      if (G && beforeVid && afterVid) {
-        G.to(beforeVid, {
-          opacity: isBefore ? 1 : 0,
-          scale: isBefore ? 1 : 1.04,
-          duration: 0.36,
-          ease: 'power2.out',
-        });
-        G.fromTo(
-          isBefore ? beforeVid : afterVid,
-          { scale: 1.05 },
-          { scale: 1, duration: 0.45, ease: 'power3.out' }
-        );
-      }
-
-      if (layerA && layerB) {
-        if (isBefore) {
-          layerA.textContent = 'Só vídeo de treino na barra';
-          layerB.textContent = '628 a 1.449 views · elogio sem conversa';
-        } else {
-          layerA.textContent = 'Treino rodando atrás (prova)';
-          layerB.textContent = 'Phil na frente explicando planejamento';
-        }
-        if (G) {
-          G.fromTo([layerA, layerB], { y: 8, opacity: 0.2 }, { y: 0, opacity: 1, duration: 0.32, stagger: 0.05, ease: 'power2.out' });
-        }
+      if (caption) {
+        caption.textContent = isBefore
+          ? 'Só o vídeo na barra. Ficava entre 628 e 1.449 views e rendia elogio sem puxar conversa.'
+          : 'Treino rodando atrás como prova, enquanto o Phil explica planejamento na frente.';
       }
 
       if (isBefore) {
@@ -417,10 +305,38 @@ if (philFrame) {
       }
     });
   });
+});
+
+// --------------------------------------------------------------------------
+// 5. FILTRO DE CATEGORIAS NA PÁGINA /videos/
+// --------------------------------------------------------------------------
+const filterPills = [...document.querySelectorAll('[data-filter-cat]')];
+const portfolioGroups = [...document.querySelectorAll('.portfolio-group[data-cat]')];
+
+if (filterPills.length && portfolioGroups.length) {
+  filterPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const cat = pill.dataset.filterCat;
+      filterPills.forEach((p) => p.setAttribute('aria-pressed', String(p === pill)));
+
+      portfolioGroups.forEach((group) => {
+        const show = cat === 'all' || group.dataset.cat === cat;
+        group.hidden = !show;
+        if (show) {
+          if (G) {
+            G.fromTo(group, { y: 12, autoAlpha: 0.3 }, { y: 0, autoAlpha: 1, duration: 0.36, ease: 'power2.out', clearProps: 'transform,opacity,visibility' });
+          }
+          group.querySelectorAll('video').forEach(ensurePlay);
+        } else {
+          group.querySelectorAll('video').forEach((v) => v.pause());
+        }
+      });
+    });
+  });
 }
 
 // --------------------------------------------------------------------------
-// 6. CALCULADORA DA CADÊNCIA MODULAR + GRADE SEMANAL ELÁSTICA
+// 6. CALCULADORA DA CADÊNCIA MODULAR + FAIXA SEMANAL
 // --------------------------------------------------------------------------
 const calcRoot = document.querySelector('[data-calc]');
 let chosenComboNote = '';
@@ -450,17 +366,13 @@ if (calcRoot) {
     if (cardHeadlinePrice) cardHeadlinePrice.textContent = brl(monthly);
 
     if (animate && G) {
-      G.fromTo(
-        [outTotal, cardHeadlinePrice].filter(Boolean),
-        { scale: 1.09, color: '#8d9bff' },
-        { scale: 1, color: '#f2eee5', duration: 0.38, ease: 'back.out(2)' }
-      );
+      G.fromTo([outTotal, cardHeadlinePrice].filter(Boolean), { color: '#909eff' }, { color: '#f2eee5', duration: 0.35, ease: 'power2.out' });
     }
 
     if (outSub) {
       outSub.textContent = v === 0 && c === 0
-        ? `Fica igual à Direção Semanal · Semana Teste ${brl(testWeek)}`
-        : `${piecesCycle} peças no ciclo (${v}v + ${c}c/sem) · Semana Teste ${brl(testWeek)}`;
+        ? `Fica igual à Direção Semanal · Semana Teste (30%): ${brl(testWeek)}`
+        : `${piecesCycle} peças no ciclo (${v}v + ${c}c/sem) · Semana Teste (30%): ${brl(testWeek)}`;
     }
 
     if (weekStrip) {
@@ -478,7 +390,7 @@ if (calcRoot) {
           slots.push({ day: days[i], kind: 'v', label: 'VÍD' });
           remV--;
         } else {
-          slots.push({ day: days[i], kind: 'empty', label: '—' });
+          slots.push({ day: days[i], kind: 'empty', label: '·' });
         }
       }
       weekStrip.innerHTML = slots.map((s) => (
@@ -486,11 +398,7 @@ if (calcRoot) {
       )).join('');
 
       if (animate && G) {
-        G.fromTo(
-          weekStrip.querySelectorAll('.week-slot'),
-          { scale: 0.78, y: 4 },
-          { scale: 1, y: 0, duration: 0.32, stagger: 0.025, ease: 'back.out(1.9)' }
-        );
+        G.fromTo(weekStrip.querySelectorAll('.week-slot'), { y: 4, opacity: 0.5 }, { y: 0, opacity: 1, duration: 0.24, stagger: 0.02, ease: 'power2.out' });
       }
     }
 
@@ -532,12 +440,12 @@ if (calcRoot) {
         ? `Direção Semanal (${brl(monthly)}/ciclo)`
         : `Cadência ${v}v + ${c}c/sem (${brl(monthly)}/ciclo)`;
 
-      const investSelect = document.querySelector('#f-invest');
-      if (investSelect) {
-        if (monthly <= 700) investSelect.value = 'Até R$ 700/mês (Direção Semanal)';
-        else if (monthly <= 2200) investSelect.value = 'De R$ 700 a R$ 2.200/mês (Cadência)';
-        else investSelect.value = 'Acima de R$ 2.200/mês';
-        investSelect.dispatchEvent(new Event('change'));
+      const interestSelect = document.querySelector('#f-interesse');
+      if (interestSelect) {
+        interestSelect.value = v === 0 && c === 0
+          ? 'Diagnóstico + Direção Semanal (R$ 690/ciclo)'
+          : 'Diagnóstico + Cadência Modular';
+        interestSelect.dispatchEvent(new Event('change'));
       }
       updateWaPreview?.();
     });
@@ -547,7 +455,7 @@ if (calcRoot) {
 }
 
 // --------------------------------------------------------------------------
-// 7. FORMULÁRIO DE QUALIFICAÇÃO -> PRÉVIA AO VIVO -> WHATSAPP + COPIAR
+// 7. FORMULÁRIO DE 5 CAMPOS -> PRÉVIA LIMPA (SEM COLCHETES) -> WHATSAPP
 // --------------------------------------------------------------------------
 const form = document.querySelector('form[data-whatsapp-form]');
 const previewBox = document.querySelector('[data-wa-preview]');
@@ -566,24 +474,26 @@ if (form) {
   const getVal = (id) => (form.querySelector('#' + id)?.value || '').trim();
 
   const buildMessage = () => {
-    const nome = getVal('f-nome') || '[seu nome]';
-    const perfil = getVal('f-perfil') || '[seu @ ou link]';
-    const tipo = getVal('f-tipo') || '[o que você tem]';
-    const freq = getVal('f-freq') || '[quanto posta hoje]';
-    const trava = getVal('f-trava') || '[maior trava]';
-    const invest = getVal('f-invest') || '[faixa de investimento]';
-    const whats = getVal('f-whats') || '[seu WhatsApp]';
+    const nome = getVal('f-nome');
+    const perfil = getVal('f-perfil');
+    const tipo = getVal('f-tipo');
+    const trava = getVal('f-trava');
+    const interesse = getVal('f-interesse');
+
+    if (!nome && !perfil && !tipo && !trava && !interesse && !chosenComboNote) {
+      return `Oi, Enzo. Quero agendar o Diagnóstico (${brl(CONFIG.precoDiagnostico)}).\nAs respostas que você preencher ao lado entram aqui.`;
+    }
 
     const lines = [
-      `Oi, Enzo! Sou ${nome} e quero fazer o Diagnóstico (${brl(CONFIG.precoDiagnostico)}).`,
-      `Perfil/canal: ${perfil}`,
-      `O que eu tenho: ${tipo}`,
-      `Quanto posto hoje: ${freq}`,
-      `Onde eu travo: ${trava}`,
-      `Investimento pretendido: ${invest}`,
+      nome
+        ? `Oi, Enzo. Sou ${nome} e quero agendar o Diagnóstico (${brl(CONFIG.precoDiagnostico)}).`
+        : `Oi, Enzo. Quero agendar o Diagnóstico (${brl(CONFIG.precoDiagnostico)}).`,
     ];
-    if (chosenComboNote) lines.push(`Simulei na calculadora: ${chosenComboNote}`);
-    lines.push(`Meu WhatsApp: ${whats}`);
+    if (perfil) lines.push(`Perfil: ${perfil}`);
+    if (tipo) lines.push(`O que eu tenho: ${tipo}`);
+    if (trava) lines.push(`Maior trava: ${trava}`);
+    if (interesse) lines.push(`Interesse: ${interesse}`);
+    if (chosenComboNote) lines.push(`Simulação na calculadora: ${chosenComboNote}`);
     return lines.join('\n');
   };
 
@@ -596,9 +506,7 @@ if (form) {
 
   const validateField = (field) => {
     const errEl = form.querySelector('#' + field.id + '-err');
-    const val = field.value.trim();
-    let ok = val.length > 0;
-    if (ok && field.id === 'f-whats') ok = val.replace(/\D/g, '').length >= 10;
+    const ok = field.value.trim().length > 0;
     field.setAttribute('aria-invalid', String(!ok));
     if (errEl) errEl.hidden = ok;
     return ok;
@@ -618,17 +526,16 @@ if (form) {
   const copyBtn = form.querySelector('[data-copy-msg]');
   if (copyBtn) {
     copyBtn.addEventListener('click', async () => {
-      const msg = buildMessage();
       try {
-        await navigator.clipboard.writeText(msg);
+        await navigator.clipboard.writeText(buildMessage());
         if (status) {
           status.className = 'form-status is-ok';
-          status.textContent = 'Mensagem copiada. Você pode colar no WhatsApp ou no Direct @enzosmarinho.';
+          status.textContent = 'Mensagem copiada. Pode colar no WhatsApp ou no Direct @enzosmarinho.';
         }
       } catch {
         if (status) {
           status.className = 'form-status';
-          status.textContent = 'Selecione o texto na caixa de prévia ao lado para copiar.';
+          status.textContent = 'Selecione o texto na prévia ao lado para copiar.';
         }
       }
     });

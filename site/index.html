@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Enzo Marinho | Editor de vídeo: ideias, direção e edição toda semana</title>
+  <title>Enzo Marinho | Editor e diretor de vídeo para postar toda semana</title>
   <meta name="description" content="Ajudo negócios, canais e podcasts a postar toda semana com ideias, direção e edição de vídeo. Você grava no celular, eu dirijo e edito remoto.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://enzosmarinho.github.io/">
-  <meta property="og:title" content="Enzo Marinho | Editor de vídeo e direção remota">
+  <meta property="og:title" content="Enzo Marinho | Editor e diretor de vídeo para postar toda semana">
   <meta property="og:description" content="Você grava no celular, eu dirijo e edito remoto. Veja o caso Phil, os 98 vídeos da Voti e os preços abertos.">
   <meta property="og:image" content="https://enzosmarinho.github.io/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -49,68 +49,44 @@
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <!-- =====================================================================
-       NAVEGAÇÃO + RÉGUA DE CAPÍTULOS
+       NAVEGAÇÃO ÚNICA
        ===================================================================== -->
   <header class="site-header">
-    <div class="site-nav">
-      <div class="wrap site-nav__inner">
-        <a class="brand-mark" href="#hero" aria-label="Enzo Marinho, início">
-          <span class="brand-mark__badge" aria-hidden="true">E</span>
-          <span>Enzo Marinho</span>
-        </a>
+    <div class="wrap site-nav__inner">
+      <a class="brand-mark" href="#hero" aria-label="Enzo Marinho, início">
+        <span class="brand-mark__badge" aria-hidden="true">E</span>
+        <span>Enzo Marinho</span>
+      </a>
 
-        <nav class="site-nav__links" aria-label="Navegação principal">
-          <a href="#provas">Caso Phil</a>
-          <a href="#voti">Voti</a>
-          <a href="#trabalhos">Vídeos</a>
-          <a href="#como">Como funciona</a>
-          <a href="#precos">Preços</a>
-          <a class="site-nav__lang" href="work/" hreflang="en" lang="en">EN</a>
-        </nav>
+      <nav class="site-nav__links" aria-label="Navegação principal">
+        <a href="#provas">Provas</a>
+        <a href="videos/">Vídeos</a>
+        <a href="#como">Como funciona</a>
+        <a href="#precos">Preços</a>
+        <a href="#sobre">Sobre</a>
+        <a class="site-nav__lang" href="work/" hreflang="en" lang="en">EN</a>
+      </nav>
 
-        <div class="site-nav__actions">
-          <a class="btn btn--primary btn--sm" href="#diagnostico">
-            Quero o Diagnóstico
-            <svg class="arrow-right" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </div>
-
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu" data-nav-toggle>
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>
-        </button>
+      <div class="site-nav__actions">
+        <a class="btn btn--primary btn--sm" href="#diagnostico">Quero o Diagnóstico</a>
       </div>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu" data-nav-toggle>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
     </div>
-
-    <div class="timeline-rail" aria-label="Cenas da página">
-      <div class="wrap timeline-rail__inner">
-        <div class="timeline-rail__chapters">
-          <a class="timeline-chap is-active" href="#hero" data-chap="hero"><b>01</b> Início</a>
-          <a class="timeline-chap" href="#provas" data-chap="provas"><b>02</b> Caso Phil</a>
-          <a class="timeline-chap" href="#voti" data-chap="voti"><b>03</b> Voti</a>
-          <a class="timeline-chap" href="#trabalhos" data-chap="trabalhos"><b>04</b> Vídeos</a>
-          <a class="timeline-chap" href="#como" data-chap="como"><b>05</b> 4 passos</a>
-          <a class="timeline-chap" href="#precos" data-chap="precos"><b>06</b> Preços</a>
-          <a class="timeline-chap" href="#diagnostico" data-chap="diagnostico"><b>07</b> Diagnóstico</a>
-        </div>
-      </div>
-      <div class="timeline-rail__track" aria-hidden="true">
-        <div class="timeline-rail__fill" data-rail-fill></div>
-      </div>
-    </div>
+    <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
   </header>
 
   <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
     <nav class="mobile-menu__links" aria-label="Menu mobile">
-      <a href="#provas">Caso Phil <span>01</span></a>
-      <a href="#voti">Case Voti <span>02</span></a>
-      <a href="#trabalhos">Vitrine de vídeos <span>03</span></a>
-      <a href="#como">Como funciona <span>04</span></a>
-      <a href="#precos">Preços e calculadora <span>05</span></a>
-      <a href="#quem">Quem é o Enzo <span>06</span></a>
+      <a href="#provas">Provas <span>01</span></a>
+      <a href="videos/">Vídeos (portfólio) <span>02</span></a>
+      <a href="#como">Como funciona <span>03</span></a>
+      <a href="#precos">Preços e calculadora <span>04</span></a>
+      <a href="#sobre">Sobre <span>05</span></a>
       <a href="work/" hreflang="en" lang="en">English (/work) <span>EN</span></a>
     </nav>
     <a class="btn btn--primary btn--full" href="#diagnostico">Quero o Diagnóstico</a>
@@ -118,543 +94,273 @@
 
   <main id="conteudo">
     <!-- ===================================================================
-         1. HERO CRIATIVO — VÍDEO LIMPO RODANDO + LUZ DE ESTÚDIO
+         1. HERO — ENXUTO, DIRETO E CABE NA PRIMEIRA DOBRA NO CELULAR
          =================================================================== -->
     <section class="hero" id="hero" aria-labelledby="hero-h">
       <div class="wrap hero__grid">
         <div class="hero__copy">
-          <p class="mono-tag hero-enter" style="--delay: 40ms">
-            <span class="rec-dot" aria-hidden="true"></span>
-            @enzosmarinho · Editor de vídeo · Atendimento online
-          </p>
+          <p class="eyebrow hero-enter">Enzo Marinho · Editor de vídeo · Atendimento online</p>
 
-          <h1 class="display-h1 hero-enter" id="hero-h" style="--delay: 110ms">
-            Você grava no celular.<br>
-            Eu <span class="text-chroma">dirijo e edito</span> toda semana.
+          <h1 class="display-h1 hero-enter" id="hero-h">
+            Você grava no celular. Eu <span class="text-chroma">dirijo e edito</span> toda semana.
           </h1>
 
-          <p class="hero__bio hero-enter" style="--delay: 180ms">
-            <strong>Ajudo negócios, canais e podcasts a postar toda semana com ideias, direção e edição de vídeo.</strong>
-            Você grava no celular, eu dirijo e edito remoto.
+          <p class="hero__bio hero-enter">
+            Ajudo negócios, canais e podcasts a postar toda semana com ideias, direção e edição remota. Você grava onde já trabalha e posta no seu perfil, sem promessa de viralizar.
           </p>
 
-          <div class="btn-row hero-enter" style="--delay: 240ms">
+          <div class="btn-row hero-enter">
             <a class="btn btn--primary" href="#diagnostico">
               Quero o Diagnóstico
               <svg class="arrow-right" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
-            <a class="btn btn--ghost-dark" href="#provas">Ver provas</a>
+            <a class="btn btn--ghost-dark" href="videos/">Ver vídeos</a>
           </div>
 
-          <div class="hero__facts hero-enter" style="--delay: 300ms" aria-label="Regras claras">
-            <span class="hero__fact">Você grava e posta</span>
-            <span class="hero__fact">Sem promessa de viralizar</span>
-            <span class="hero__fact">Preços abertos nesta página</span>
-          </div>
+          <p class="hero__note hero-enter">
+            Diagnóstico por <strong data-preco-diagnostico>R$ 350</strong>, 100% abatido se você fechar plano em até 15 dias.
+          </p>
         </div>
 
-        <div class="hero__stage hero-enter" style="--delay: 180ms" data-parallax>
-          <a class="monitor" href="#provas" aria-label="Ver detalhes do Caso Phil">
-            <div class="monitor__screen viewfinder">
-              <img
-                src="media/phil-explica.webp"
-                srcset="media/phil-explica-720.webp 720w, media/phil-explica.webp 1080w"
-                sizes="(max-width: 600px) 92vw, 420px"
-                alt="Phil explicando planejamento com o próprio vídeo de treino na barra rodando atrás"
-                width="1080"
-                height="1350"
-                fetchpriority="high">
-              <video src="media/phil.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
-            </div>
-            <div class="monitor__lower-third">
-              <span class="tv-tarja">Caso Phil · 2.318 views · 1 aluno sem anúncio</span>
-              <p class="monitor__caption">
-                A prova já estava no celular dele. Faltava o formato.
-                <span>Um caso real autorizado, não é promessa de resultado. Ver detalhes ↓</span>
-              </p>
-            </div>
-          </a>
-
-          <a class="hero__creator" href="#quem">
-            <img
-              src="media/enzo-perfil.jpg"
-              alt="Foto de perfil de Enzo Marinho"
-              width="52"
-              height="52">
-            <div class="hero__creator-text">
-              <strong>Enzo Marinho | Editor de vídeo</strong>
-              <span>98 vídeos na Voti (CLT) · Araçatuba, SP · MEI</span>
-            </div>
-          </a>
-        </div>
+        <figure class="hero__portrait hero-enter">
+          <img
+            src="media/enzo-perfil.jpg"
+            alt="Enzo Marinho, editor e diretor de vídeo"
+            width="800"
+            height="800"
+            fetchpriority="high">
+          <figcaption class="hero__portrait-bar">
+            <strong>Enzo Marinho · Araçatuba, SP</strong>
+            <span>98 vídeos produzidos na Voti (CLT)</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- Faixa contínua em movimento -->
+    <!-- Faixa azul viva em GSAP (reativa ao scroll) -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
         <div class="marquee__group">
-          <span class="marquee__item">Ideia toda semana</span>
-          <span class="marquee__item">Direção remota</span>
           <span class="marquee__item">Você grava no celular</span>
-          <span class="marquee__item">Edição com ritmo</span>
+          <span class="marquee__item">Direção remota</span>
+          <span class="marquee__item">Edição toda semana</span>
           <span class="marquee__item">Leitura em 7 dias</span>
-          <span class="marquee__item">Sem promessa de viralizar</span>
+          <span class="marquee__item">98 vídeos na Voti</span>
+          <span class="marquee__item">Caso Phil: 2.318 views</span>
         </div>
         <div class="marquee__group">
-          <span class="marquee__item">Ideia toda semana</span>
-          <span class="marquee__item">Direção remota</span>
           <span class="marquee__item">Você grava no celular</span>
-          <span class="marquee__item">Edição com ritmo</span>
+          <span class="marquee__item">Direção remota</span>
+          <span class="marquee__item">Edição toda semana</span>
           <span class="marquee__item">Leitura em 7 dias</span>
-          <span class="marquee__item">Sem promessa de viralizar</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Faixa de filtro direto -->
-    <div class="filter-strip" role="region" aria-label="Resumo rápido de como eu trabalho">
-      <div class="wrap filter-strip__grid">
-        <div class="filter-strip__item">
-          <strong>Para quem serve</strong>
-          <p>Negócios, canais e podcasts que têm trabalho bom para mostrar e querem postar toda semana.</p>
-        </div>
-        <div class="filter-strip__item">
-          <strong>Divisão simples</strong>
-          <p>Você grava no celular seguindo o guia e posta. Eu entro com ideia, direção, edição remota e medição.</p>
-        </div>
-        <div class="filter-strip__item">
-          <strong>O que eu não faço</strong>
-          <p>Não vendo filmagem presencial nem gestão completa de conta no padrão. E nunca prometo viralização.</p>
+          <span class="marquee__item">98 vídeos na Voti</span>
+          <span class="marquee__item">Caso Phil: 2.318 views</span>
         </div>
       </div>
     </div>
 
     <!-- ===================================================================
-         2. PROVA PHIL (SWITCH ANTES VS. DEPOIS + VÍDEO LIMPO)
+         2. PROVAS REAIS (CASO PHIL + RESUMO VOTI -> LINK PARA /videos/)
          =================================================================== -->
     <section class="band band--paper" id="provas" aria-labelledby="provas-h">
-      <div class="wrap phil-grid">
-        <div class="phil-frame" data-phil-frame data-reveal>
-          <div class="phil-switch" role="group" aria-label="Comparar antes e depois do Phil">
-            <button type="button" data-phil-mode="before" aria-pressed="false">Antes: só treino</button>
-            <button type="button" data-phil-mode="after" aria-pressed="true">Depois: previsão do tempo</button>
-          </div>
-          <div class="phil-frame__media">
-            <video
-              class="phil-frame__before"
-              src="media/phil-antes.mp4"
-              poster="media/phil-treino.webp"
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="auto"
-              disablepictureinpicture
-              aria-hidden="true"></video>
-            <img
-              src="media/phil-explica.webp"
-              srcset="media/phil-explica-720.webp 720w, media/phil-explica.webp 1080w"
-              sizes="(max-width: 1080px) 92vw, 44vw"
-              alt="Depois: Phil explicando planejamento na frente do vídeo de treino rodando ao fundo"
-              width="1080"
-              height="1350"
-              loading="lazy">
-            <video src="media/phil.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
-          </div>
-          <div class="phil-frame__layers">
-            <div class="phil-frame__layer">
-              <span>O que aparece</span>
-              <strong data-phil-layer-a>Treino rodando atrás (prova)</strong>
-            </div>
-            <div class="phil-frame__layer">
-              <span>O que vende</span>
-              <strong data-phil-layer-b>Phil na frente explicando planejamento</strong>
-            </div>
-          </div>
-        </div>
-
-        <div class="phil-body" data-reveal style="--delay: 100ms">
-          <p class="mono-tag">Caso autorizado · @pk.phil · Consultoria de treino</p>
-          <h2 class="display-h2" id="provas-h">Vídeo de treino só rende elogio. Mudar o formato trouxe aluno.</h2>
-          <p class="lead">
-            O Phil tinha dezenas de Reels na barra. Quem via falava "que monstro" e passava reto.
-            Montamos o formato de <strong>previsão do tempo</strong>: o treino dele roda atrás provando que ele sabe fazer, e ele entra na frente explicando planejamento, que é justamente o que vende.
-          </p>
-
-          <div class="metric-bars" aria-label="Comparação de visualizações na grade do Phil">
-            <div class="metric-bar">
-              <div class="metric-bar__row">
-                <span>Vídeos vizinhos na grade do Phil</span>
-                <span class="metric-bar__val">628 a 1.449 views</span>
-              </div>
-              <div class="metric-bar__track">
-                <div class="metric-bar__fill" style="width: 56%"></div>
-              </div>
-            </div>
-            <div class="metric-bar">
-              <div class="metric-bar__row">
-                <strong>Vídeo no formato previsão do tempo</strong>
-                <span class="metric-bar__val text-chroma" data-count="2318" data-suffix=" views">2.318 views</span>
-              </div>
-              <div class="metric-bar__track">
-                <div class="metric-bar__fill metric-bar__fill--chroma" style="width: 100%"></div>
-              </div>
-            </div>
-          </div>
-
-          <figure class="phil-quote">
-            <blockquote>“Consegui um aluno por causa do vídeo da barra sem rodar anúncio.”</blockquote>
-            <figcaption>
-              <strong>Mensagem enviada pelo próprio Phil.</strong>
-              Deu umas 2 mil visualizações, nada de viralização e zero tráfego pago.
-              <strong>É um caso real, não uma promessa de resultado.</strong>
-            </figcaption>
-          </figure>
-
-          <div>
-            <a class="inline-link" href="https://www.instagram.com/reel/DemvMfTosmA/" target="_blank" rel="noopener">
-              Assistir ao Reel em que conto o caso no Instagram
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         3. CASE VOTI (VÍDEOS LIMPOS EM LOOP)
-         =================================================================== -->
-    <section class="band band--studio" id="voti" aria-labelledby="voti-h">
       <div class="wrap">
-        <div class="section-header section-header--split" data-reveal>
-          <div class="section-header__stack">
-            <p class="mono-tag">Case Voti · Assistente de marketing CLT · Fev/2025 a Jul/2026</p>
-            <h2 class="display-h2" id="voti-h">Na Voti, o perfil não tinha vídeo no feed. Coloquei 98 no ar.</h2>
-          </div>
-          <p class="lead">
-            Foram 18 meses no dia a dia de empresa pegando problema real de balcão e transformando em vídeo curto toda semana, do roteiro à edição.
-          </p>
-        </div>
-
-        <div class="voti-phases">
-          <article class="phase-card" data-spotlight data-reveal style="--delay: 0ms">
-            <span class="phase-card__kicker">01 · Antes de eu entrar</span>
-            <p class="phase-card__stat">Sem vídeo no feed</p>
-            <p>O perfil seguia uma linha institucional parada, sem vídeos falando da rotina de quem tem loja.</p>
-          </article>
-          <article class="phase-card phase-card--highlight" data-spotlight data-reveal style="--delay: 80ms">
-            <span class="phase-card__kicker">02 · Fev/2025 a Jul/2026</span>
-            <p class="phase-card__stat"><span data-count="127">127</span> itens · <span data-count="98">98</span> vídeos</p>
-            <p>Quase toda semana entrava vídeo sobre dor de lojista: estoque furado, computador roubado, internet caída.</p>
-          </article>
-          <article class="phase-card" data-spotlight data-reveal style="--delay: 160ms">
-            <span class="phase-card__kicker">03 · Depois que eu saí</span>
-            <p class="phase-card__stat">Volta ao estático</p>
-            <p>O perfil voltou a publicar principalmente imagem parada e carrossel.</p>
-          </article>
-        </div>
-
-        <p class="fact-disclaimer" data-reveal>
-          <strong>Fato separado de relato</strong>
-          <span>Os números de 127 publicações e 98 vídeos são contagem direta do feed no período. Sobre retorno nas vendas: segundo meu chefe na época, revendas deram retorno sobre os vídeos. Isso é relato dele, sem número anotado.</span>
-        </p>
-
-        <div class="reel-grid reel-grid--3">
-          <a class="reel-card reel-card--tall" data-spotlight data-reveal style="--delay: 0ms" href="https://www.instagram.com/votigestao/reel/DbJTDW5IQRy/" target="_blank" rel="noopener">
-            <div class="reel-card__head">
-              <span class="reel-card__tag">Voti · Dor de lojista</span>
-              <h3 class="reel-card__title">Vendeu duas vezes o mesmo produto?</h3>
-              <p class="reel-card__problem">Problema comum de estoque desatualizado virando cena direta no balcão.</p>
+        <div class="phil-grid">
+          <div class="phil-frame" data-phil-frame data-reveal>
+            <div class="phil-switch" role="group" aria-label="Comparar antes e depois do Phil">
+              <button type="button" data-phil-mode="before" aria-pressed="false">Antes: só treino</button>
+              <button type="button" data-phil-mode="after" aria-pressed="true">Depois: previsão do tempo</button>
             </div>
-            <div class="reel-card__media">
+            <div class="phil-frame__media">
+              <video
+                class="phil-frame__before"
+                data-src="media/phil-antes.mp4"
+                poster="media/phil-treino.webp"
+                muted
+                loop
+                playsinline
+                preload="none"
+                disablepictureinpicture
+                aria-hidden="true"></video>
               <img
-                src="media/voti-DbJTDW5IQRy.webp"
-                srcset="media/voti-DbJTDW5IQRy-360.webp 360w, media/voti-DbJTDW5IQRy.webp 720w"
-                sizes="(max-width: 820px) 92vw, 31vw"
-                alt="Reel da Voti sobre vender duas vezes o mesmo produto"
-                width="720"
-                height="1280"
+                src="media/phil-explica.webp"
+                srcset="media/phil-explica-720.webp 720w, media/phil-explica.webp 1080w"
+                sizes="(max-width: 1024px) 92vw, 42vw"
+                alt="Phil explicando planejamento na frente do vídeo de treino na barra"
+                width="1080"
+                height="1350"
                 loading="lazy">
-              <video src="media/voti-DbJTDW5IQRy.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+              <video src="media/phil.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
             </div>
-            <div class="reel-card__foot">
-              <span>Abrir vídeo no Instagram</span>
-              <span aria-hidden="true">↗</span>
-            </div>
-          </a>
-
-          <a class="reel-card reel-card--tall" data-spotlight data-reveal style="--delay: 80ms" href="https://www.instagram.com/votigestao/reel/Da3wersIoyi/" target="_blank" rel="noopener">
-            <div class="reel-card__head">
-              <span class="reel-card__tag">Voti · Dor de lojista</span>
-              <h3 class="reel-card__title">Levaram o computador da loja.</h3>
-              <p class="reel-card__problem">Abertura com situação tensa para explicar por que o sistema fica salvo na nuvem.</p>
-            </div>
-            <div class="reel-card__media">
-              <img
-                src="media/voti-Da3wersIoyi.webp"
-                srcset="media/voti-Da3wersIoyi-360.webp 360w, media/voti-Da3wersIoyi.webp 720w"
-                sizes="(max-width: 820px) 92vw, 31vw"
-                alt="Reel da Voti sobre perder o computador da loja"
-                width="720"
-                height="1280"
-                loading="lazy">
-              <video src="media/voti-Da3wersIoyi.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
-            </div>
-            <div class="reel-card__foot">
-              <span>Abrir vídeo no Instagram</span>
-              <span aria-hidden="true">↗</span>
-            </div>
-          </a>
-
-          <a class="reel-card reel-card--tall" data-spotlight data-reveal style="--delay: 160ms" href="https://www.instagram.com/votigestao/reel/DbCGZQ4IceZ/" target="_blank" rel="noopener">
-            <div class="reel-card__head">
-              <span class="reel-card__tag">Voti · Dor de lojista</span>
-              <h3 class="reel-card__title">A internet caiu. E agora?</h3>
-              <p class="reel-card__problem">Dúvida real de quem tem fila no caixa e medo do sistema travar.</p>
-            </div>
-            <div class="reel-card__media">
-              <img
-                src="media/voti-DbCGZQ4IceZ.webp"
-                srcset="media/voti-DbCGZQ4IceZ-360.webp 360w, media/voti-DbCGZQ4IceZ.webp 720w"
-                sizes="(max-width: 820px) 92vw, 31vw"
-                alt="Reel da Voti sobre a internet cair na loja"
-                width="720"
-                height="1280"
-                loading="lazy">
-              <video src="media/voti-DbCGZQ4IceZ.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
-            </div>
-            <div class="reel-card__foot">
-              <span>Abrir vídeo no Instagram</span>
-              <span aria-hidden="true">↗</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         4. VITRINE CRIATIVA DE VÍDEOS (SÓ AUTORIZADOS E PRÓPRIOS)
-         =================================================================== -->
-    <section class="band band--studio-alt" id="trabalhos" aria-labelledby="trabalhos-h">
-      <div class="wrap">
-        <div class="showcase-bar" data-reveal>
-          <div class="section-header__stack">
-            <p class="mono-tag">Vitrine selecionada · Prévias mudas em loop</p>
-            <h2 class="display-h2" id="trabalhos-h">Quatro vídeos. Quatro jeitos de segurar atenção.</h2>
-            <p class="lead">
-              Aqui entram só trabalhos autorizados e vídeos meus. Clique em qualquer vídeo para abrir o post completo no Instagram.
+            <p class="phil-frame__caption" data-phil-caption>
+              Treino rodando atrás como prova, enquanto o Phil explica planejamento na frente.
             </p>
           </div>
-          <button class="btn btn--ghost-dark btn--sm" type="button" aria-pressed="false" data-pause-previews>
-            Pausar prévias
-          </button>
+
+          <div class="phil-body" data-reveal>
+            <h2 class="display-h2" id="provas-h">O que mudou quando trocamos o formato do Phil</h2>
+            <p>
+              O Phil (@pk.phil) já tinha vários Reels treinando na barra. Quem assistia achava bonito, elogiava nos comentários e passava para o próximo vídeo.
+            </p>
+            <p>
+              A gente mudou o jeito de mostrar isso: deixamos o treino dele rodando no fundo, provando que ele sabe fazer, e ele entrou na frente explicando planejamento, como numa previsão do tempo. O vídeo saiu da faixa de 628 a 1.449 visualizações dos vizinhos da grade e chegou a <strong>2.318 views</strong>.
+            </p>
+
+            <div class="metric-bars" aria-label="Comparação de visualizações na grade do Phil">
+              <div class="metric-bar">
+                <div class="metric-bar__row">
+                  <span>Vídeos vizinhos na grade do Phil</span>
+                  <span class="metric-bar__val">628 a 1.449 views</span>
+                </div>
+                <div class="metric-bar__track">
+                  <div class="metric-bar__fill" style="width: 56%"></div>
+                </div>
+              </div>
+              <div class="metric-bar">
+                <div class="metric-bar__row">
+                  <strong>Vídeo no formato previsão do tempo</strong>
+                  <span class="metric-bar__val text-chroma" data-count="2318" data-suffix=" views">2.318 views</span>
+                </div>
+                <div class="metric-bar__track">
+                  <div class="metric-bar__fill metric-bar__fill--chroma" style="width: 100%"></div>
+                </div>
+              </div>
+            </div>
+
+            <figure class="phil-quote">
+              <blockquote>“Consegui um aluno por causa do vídeo da barra sem rodar anúncio.”</blockquote>
+              <figcaption>
+                Mensagem que o próprio Phil me mandou depois de umas 2 mil visualizações, nada de viralização e nenhum real em anúncio. É um caso real autorizado, sem promessa de repetir esse resultado.
+              </figcaption>
+            </figure>
+
+            <div>
+              <a class="inline-link" href="https://www.instagram.com/reel/DemvMfTosmA/" target="_blank" rel="noopener">
+                Assistir ao Reel em que conto o caso no Instagram
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
         </div>
 
-        <div class="reel-grid reel-grid--4">
-          <a class="reel-card" data-spotlight data-reveal style="--delay: 0ms" href="https://www.instagram.com/santa_tattoo_birigui/reel/DdT9pxITPd_/" target="_blank" rel="noopener">
-            <div class="reel-card__head">
-              <span class="reel-card__tag">Cliente · Estúdio de tatuagem</span>
-              <h3 class="reel-card__title">Santa Tattoo, do plano aberto ao desenho</h3>
-              <p class="reel-card__problem">Mostrar o estúdio vivo e os flashes no mesmo corte, sem parecer catálogo frio.</p>
+        <!-- Bloco compacto da Voti + ponte direta para a página /videos/ -->
+        <div class="voti-bridge" data-reveal>
+          <div class="voti-bridge__copy">
+            <h3 class="display-h3">E em rotina semanal de empresa: <span data-count="98">98</span> vídeos na Voti</h3>
+            <div class="voti-bridge__stats">
+              <span>Fev/2025 a Jul/2026 (CLT)</span>
+              <span>127 publicações</span>
+              <span>98 vídeos sobre dor de lojista</span>
             </div>
-            <div class="reel-card__media">
-              <img
-                src="media/santa.webp"
-                srcset="media/santa-360.webp 360w, media/santa.webp 720w"
-                sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 23vw"
-                alt="Prévia do vídeo da Santa Tattoo"
-                width="720"
-                height="900"
-                loading="lazy">
-              <video src="media/santa.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
-            </div>
-            <div class="reel-card__foot">
-              <span>Abrir no Instagram</span>
-              <span aria-hidden="true">↗</span>
-            </div>
-          </a>
+            <p>
+              Antes de eu entrar na Voti, o perfil seguia uma linha institucional sem vídeo no feed. No período, coloquei 98 vídeos no ar falando de problemas reais de loja, como estoque furado, computador roubado e internet caída. Depois que saí, o perfil voltou a publicar imagem parada e carrossel. Segundo meu chefe na época, revendas deram retorno sobre os vídeos, mas não tenho esse número anotado.
+            </p>
+          </div>
 
-          <a class="reel-card" data-spotlight data-reveal style="--delay: 70ms" href="https://www.instagram.com/enzosmarinho/reel/Df2IeWSROW5/" target="_blank" rel="noopener">
-            <div class="reel-card__head">
-              <span class="reel-card__tag">Opinião com história · Descoberta</span>
-              <h3 class="reel-card__title">GTA 6 vai mexer com você</h3>
-              <p class="reel-card__problem">Puxar assunto que todo mundo comenta para falar de atenção e conteúdo.</p>
+          <div class="voti-bridge__action">
+            <div class="voti-thumbs" aria-hidden="true">
+              <img src="media/voti-DbJTDW5IQRy-360.webp" alt="" width="360" height="640" loading="lazy">
+              <img src="media/santa-360.webp" alt="" width="360" height="450" loading="lazy">
+              <img src="media/gta-capa-720.webp" alt="" width="720" height="900" loading="lazy">
             </div>
-            <div class="reel-card__media">
-              <img
-                src="media/gta-capa.webp"
-                srcset="media/gta-capa-720.webp 720w, media/gta-capa.webp 864w"
-                sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 23vw"
-                alt="Capa do vídeo GTA 6 vai mexer com você"
-                width="864"
-                height="1080"
-                loading="lazy">
-              <video src="media/gta.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
-            </div>
-            <div class="reel-card__foot">
-              <span>Abrir no Instagram</span>
-              <span aria-hidden="true">↗</span>
-            </div>
-          </a>
-
-          <a class="reel-card" data-spotlight data-reveal style="--delay: 140ms" href="https://www.instagram.com/enzosmarinho/reel/DeLI5kSROW3/" target="_blank" rel="noopener">
-            <div class="reel-card__head">
-              <span class="reel-card__tag">Exemplo real · Conexão</span>
-              <h3 class="reel-card__title">Na conversa sai. Na câmera, trava.</h3>
-              <p class="reel-card__problem">Falar da vergonha de postar do jeito real, sem frase motivacional pronta.</p>
-            </div>
-            <div class="reel-card__media">
-              <img
-                src="media/vergonha.webp"
-                srcset="media/vergonha-360.webp 360w, media/vergonha.webp 720w"
-                sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 23vw"
-                alt="Prévia do vídeo sobre travar na frente da câmera"
-                width="720"
-                height="900"
-                loading="lazy">
-              <video src="media/vergonha.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
-            </div>
-            <div class="reel-card__foot">
-              <span>Abrir no Instagram</span>
-              <span aria-hidden="true">↗</span>
-            </div>
-          </a>
-
-          <a class="reel-card" data-spotlight data-reveal style="--delay: 210ms" href="https://www.instagram.com/enzosmarinho/reel/DeNi8nMxHRd/" target="_blank" rel="noopener">
-            <div class="reel-card__head">
-              <span class="reel-card__tag">Bastidor de direção · Prova de ofício</span>
-              <h3 class="reel-card__title">O que me prendeu num vídeo de corda</h3>
-              <p class="reel-card__problem">Abrir um vídeo frame a frame para mostrar o porquê de um gancho funcionar.</p>
-            </div>
-            <div class="reel-card__media">
-              <img
-                src="media/corda.webp"
-                srcset="media/corda-360.webp 360w, media/corda.webp 720w"
-                sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 23vw"
-                alt="Prévia do vídeo analisando um vídeo de pular corda"
-                width="720"
-                height="900"
-                loading="lazy">
-              <video src="media/corda.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
-            </div>
-            <div class="reel-card__foot">
-              <span>Abrir no Instagram</span>
-              <span aria-hidden="true">↗</span>
-            </div>
-          </a>
+            <a class="btn btn--primary btn--full" href="videos/">
+              Ver os 8 vídeos no portfólio
+              <svg class="arrow-right" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <p class="voti-bridge__hint">
+              Os 3 Reels da Voti, Santa Tattoo, o caso Phil e vídeos do meu perfil separados por tipo.
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         5. COMO FUNCIONA EM QUATRO PASSOS
+         3. COMO A SEMANA FUNCIONA NA PRÁTICA (SUBSTITUI 4 PASSOS + TABELA)
          =================================================================== -->
-    <section class="band band--paper" id="como" aria-labelledby="como-h">
+    <section class="band band--paper-alt" id="como" aria-labelledby="como-h">
       <div class="wrap">
         <div class="section-header section-header--split" data-reveal>
-          <div class="section-header__stack">
-            <p class="mono-tag">Quatro passos, sem enrolação</p>
-            <h2 class="display-h2" id="como-h">Do perfil parado ao vídeo medido em 7 dias.</h2>
-          </div>
+          <h2 class="display-h2" id="como-h">Como a semana funciona depois do Diagnóstico</h2>
           <p class="lead">
-            Sem reunião infinita e sem esperar equipe aparecer na sua porta. Você sabe exatamente o que gravar na segunda e recebe pronto na sexta.
+            Todo trabalho começa por uma conversa de 45 a 60 minutos para escolher o formato do seu perfil. Se você decidir seguir num plano recorrente, a rotina roda assim:
           </p>
         </div>
 
-        <div class="steps-wrap">
+        <div class="week-flow">
           <div class="steps-connector" data-steps-line aria-hidden="true"></div>
-          <ol class="steps-grid">
-          <li class="step-card" data-reveal style="--delay: 0ms">
-            <div class="step-card__num">
-              <span>PASSO 01</span>
-              <span class="step-card__badge">Grátis</span>
-            </div>
-            <h3 class="display-h3">Raio-X do perfil</h3>
-            <p>Você manda seu `@` e eu olho o que já existe lá para apontar um formato que está passando batido. Sem compromisso.</p>
-          </li>
-
-          <li class="step-card" data-reveal style="--delay: 70ms">
-            <div class="step-card__num">
-              <span>PASSO 02</span>
-              <span class="step-card__badge">45 a 60 min</span>
-            </div>
-            <h3 class="display-h3">Diagnóstico</h3>
-            <p>Na chamada a gente escolhe seu formato. Em até 2 dias úteis você recebe cartão de formato, roteiro completo do 1º vídeo, 4 pautas e guia de gravação.</p>
-          </li>
-
-          <li class="step-card" data-reveal style="--delay: 140ms">
-            <div class="step-card__num">
-              <span>PASSO 03</span>
-              <span class="step-card__badge">Seg → Qua</span>
-            </div>
-            <h3 class="display-h3">Você grava com guia</h3>
-            <p>Com a fala e o enquadramento já definidos, você grava no celular onde estiver e envia os brutos até quarta.</p>
-          </li>
-
-          <li class="step-card" data-reveal style="--delay: 210ms">
-            <div class="step-card__num">
-              <span>PASSO 04</span>
-              <span class="step-card__badge">Sex → +7 dias</span>
-            </div>
-            <h3 class="display-h3">Eu edito e meço</h3>
-            <p>Os vídeos chegam prontos na sexta para você postar. Sete dias depois, comparo os números com a régua do seu próprio perfil e ajusto a próxima semana.</p>
-          </li>
-        </ol>
+          <ol class="routine-grid">
+            <li class="routine-card" data-reveal>
+              <span class="routine-card__day">Segunda · pauta e roteiro</span>
+              <h3 class="display-h3">Você recebe o que gravar</h3>
+              <p>Eu mando os assuntos da semana, o roteiro completo (ou um mapa de fala, se você preferir falar mais solto) e perfis de referência.</p>
+            </li>
+            <li class="routine-card" data-reveal>
+              <span class="routine-card__day">Até quarta · sua gravação</span>
+              <h3 class="display-h3">Grava no celular onde está</h3>
+              <p>Com o guia de enquadramento e áudio na mão, você grava onde já trabalha e me manda os arquivos brutos.</p>
+            </li>
+            <li class="routine-card" data-reveal>
+              <span class="routine-card__day">Sexta e +7 dias · entrega e leitura</span>
+              <h3 class="display-h3">Recebe pronto e ajusta com dado</h3>
+              <p>Os arquivos chegam editados na sexta para você postar. Sete dias depois que o vídeo vai ao ar, eu comparo os números com a média do seu próprio perfil para ajustar a semana seguinte.</p>
+            </li>
+          </ol>
         </div>
 
-        <div class="roles-split" aria-label="Quem faz o quê" data-reveal>
+        <div class="roles-split" data-reveal>
           <div class="role-box role-box--me">
-            <strong>O que fica comigo</strong>
-            <p>Pesquisa do nicho, escolha de formatos, roteiro ou mapa de fala, edição remota, legenda, capa e leitura dos números em 7 dias.</p>
+            <strong>Fica comigo</strong>
+            <p>Pesquisa do nicho, escolha de formato, roteiro, edição remota, legenda, capa e leitura dos números.</p>
           </div>
           <div class="role-box">
-            <strong>O que fica com você</strong>
-            <p>Gravar os vídeos no celular seguindo o guia, aprovar os arquivos e postar no seu perfil. Postagem feita por mim não entra no padrão.</p>
+            <strong>Fica com você</strong>
+            <p>Gravar no celular, aprovar os arquivos e postar no seu perfil. Se a gravação de quarta atrasar, a entrega de sexta desloca na mesma medida.</p>
           </div>
         </div>
+
+        <p class="honest-filter" data-reveal>
+          Esse formato funciona para quem tem um trabalho bom para mostrar, consegue gravar no celular e quer postar toda semana. Se você precisa de alguém indo filmar no local ou tocando o Instagram inteiro (Stories, direct e postagem), uma produtora presencial ou agência completa vai atender melhor.
+        </p>
       </div>
     </section>
 
     <!-- ===================================================================
-         6. OFERTA V5 ATUALIZADA + CALCULADORA COM GRADE VISUAL DA SEMANA
+         4. PREÇOS ABERTOS + CALCULADORA MODULAR
          =================================================================== -->
     <section class="band band--studio" id="precos" aria-labelledby="precos-h">
       <div class="wrap">
         <div class="section-header section-header--split" data-reveal>
-          <div class="section-header__stack">
-            <p class="mono-tag">Preços abertos · Ciclo de 4 semanas</p>
-            <h2 class="display-h2" id="precos-h">Você vê o valor aqui antes de me chamar no WhatsApp.</h2>
-          </div>
+          <h2 class="display-h2" id="precos-h">Preços abertos e calculadora do ciclo</h2>
           <p class="lead">
-            Todo cliente começa pelo Diagnóstico. Depois dele, você decide se grava e edita sozinho, fica na Direção Semanal ou monta sua Cadência Modular.
+            Você começa pelo Diagnóstico. Depois dele, decide se grava e edita sozinho, entra na Direção Semanal ou monta a Cadência Modular.
           </p>
         </div>
 
         <div class="plans-grid">
-          <article class="plan-card plan-card--entry" data-spotlight data-reveal style="--delay: 0ms">
+          <article class="plan-card plan-card--entry" data-reveal>
             <div class="plan-card__top">
-              <span class="plan-pill">Passo 1 · Começa aqui</span>
+              <span class="plan-pill">Começa por aqui</span>
               <h3 class="display-h3">Diagnóstico + Mapa de Formatos</h3>
               <div class="plan-price">
                 <span class="plan-price__num" data-preco-diagnostico>R$ 350</span>
                 <span class="plan-price__unit">uma vez</span>
               </div>
               <p class="plan-desc">
-                Para parar de travar no que gravar e sair com o seu formato pronto para testar, antes de fechar qualquer plano mensal.
+                Para sair com o formato do seu perfil escolhido e pronto para gravar, antes de fechar qualquer plano mensal.
               </p>
             </div>
 
             <ul class="plan-list">
               <li>Leitura do seu perfil e pesquisa do que funciona no seu nicho</li>
               <li>Conversa de 45 a 60 minutos por vídeo</li>
-              <li>Cartão de formato + roteiro pronto do 1º vídeo</li>
-              <li>4 pautas seguintes + guia prático para gravar no celular</li>
-              <li>Tudo entregue em até 2 dias úteis</li>
+              <li>Mapa e cartão de formato + roteiro completo do 1º vídeo</li>
+              <li>4 pautas seguintes, perfis de referência e guia para gravar no celular (até 2 dias úteis)</li>
               <li>100% abatido se fechar plano em até 15 dias</li>
-              <li>Se sair sem formato escolhido e cartão usável, devolvo o valor</li>
+              <li>Se sair da conversa sem formato escolhido e cartão pronto para usar, devolvo o valor</li>
             </ul>
 
             <div class="plan-card__foot">
@@ -662,26 +368,26 @@
             </div>
           </article>
 
-          <article class="plan-card" data-spotlight data-reveal style="--delay: 80ms">
+          <article class="plan-card" data-reveal>
             <div class="plan-card__top">
               <span class="plan-pill">Você grava e edita</span>
               <h3 class="display-h3">Direção Semanal</h3>
               <div class="plan-price">
                 <span class="plan-price__num">R$ 690</span>
-                <span class="plan-price__unit">/ ciclo (4 semanas)</span>
+                <span class="plan-price__unit">/ ciclo de 4 semanas</span>
               </div>
+              <span class="plan-sub">Semana Teste R$ 210 · Trimestral R$ 590/ciclo</span>
               <p class="plan-desc">
-                Para quem já edita sozinho (ou tem editor) e quer pauta, roteiro, revisão antes de postar e leitura dos resultados toda semana.
+                Para quem já edita sozinho (ou tem editor) e quer pauta, roteiro, conferência antes de postar e leitura dos números toda semana.
               </p>
             </div>
 
             <ul class="plan-list">
-              <li>Pautas semanais ligadas ao seu nicho e ao que está rodando</li>
+              <li>Pautas semanais ligadas ao seu nicho e ao que está em alta</li>
               <li>Roteiro completo ou mapa de fala, do jeito que você prefere gravar</li>
-              <li>Perfis de referência escolhidos para calibrar sua postura na câmera</li>
-              <li>4 conferências de rascunho antes de ir ao ar</li>
-              <li>1 conversa mensal de alinhamento (45 min)</li>
-              <li>Leitura em 7 dias + relatório de 1 página</li>
+              <li>Perfis de referência para ajustar ritmo e postura na câmera</li>
+              <li>4 conferências de rascunho antes de ir ao ar + 1 conversa mensal (45 min)</li>
+              <li>Leitura em 7 dias e relatório de 1 página no fim do ciclo</li>
             </ul>
 
             <div class="plan-card__foot">
@@ -689,16 +395,16 @@
             </div>
           </article>
 
-          <article class="plan-card" data-spotlight data-reveal style="--delay: 160ms">
+          <article class="plan-card" data-reveal>
             <div class="plan-card__top">
-              <span class="plan-pill">Você grava · eu edito</span>
+              <span class="plan-pill">Você grava, eu edito</span>
               <h3 class="display-h3">Cadência Modular</h3>
               <div class="plan-price">
                 <span class="plan-price__num" data-cadencia-price>R$ 2.170</span>
-                <span class="plan-price__unit">/ ciclo (4 semanas)</span>
+                <span class="plan-price__unit">/ ciclo de 4 semanas</span>
               </div>
               <p class="plan-desc">
-                Conta direta: <strong>R$ 690</strong> da base + <strong>R$ 280</strong> por vídeo/semana + <strong>R$ 120</strong> por carrossel/semana. Padrão: 4 vídeos + 3 carrosséis (1 post por dia).
+                Conta fixa: <strong>R$ 690</strong> da base + <strong>R$ 280</strong> por vídeo na semana + <strong>R$ 120</strong> por carrossel na semana. No padrão (4 vídeos + 3 carrosséis), você tem 1 post por dia.
               </p>
             </div>
 
@@ -715,7 +421,7 @@
               <div class="stepper-row">
                 <div class="stepper-label">
                   <span>Vídeos por semana</span>
-                  <small>+ R$ 280 / ciclo cada</small>
+                  <small>+ R$ 280 por ciclo cada</small>
                 </div>
                 <div class="stepper">
                   <button type="button" data-step="v:-" aria-label="Diminuir vídeos por semana">−</button>
@@ -727,7 +433,7 @@
               <div class="stepper-row">
                 <div class="stepper-label">
                   <span>Carrosséis por semana</span>
-                  <small>+ R$ 120 / ciclo cada</small>
+                  <small>+ R$ 120 por ciclo cada</small>
                 </div>
                 <div class="stepper">
                   <button type="button" data-step="c:-" aria-label="Diminuir carrosséis por semana">−</button>
@@ -738,10 +444,10 @@
 
               <div class="calc-summary">
                 <div class="calc-summary__main">
-                  <span>Total por ciclo (4 sem.)</span>
+                  <span>Total por ciclo (4 semanas)</span>
                   <output data-calc-total aria-live="polite">R$ 2.170</output>
                 </div>
-                <span class="calc-summary__sub" data-calc-sub>28 peças no ciclo (4v + 3c/sem) · Semana Teste R$ 650</span>
+                <span class="calc-summary__sub" data-calc-sub>28 peças no ciclo (4v + 3c/sem) · Semana Teste (30%): R$ 650</span>
               </div>
 
               <a class="btn btn--primary btn--sm btn--full" href="#diagnostico" data-apply-calc>
@@ -751,229 +457,88 @@
           </article>
         </div>
 
-        <div class="pricing-notes" data-reveal>
-          <span><strong>Pagamento:</strong> Pix antecipado antes de abrir o ciclo.</span>
-          <span><strong>1º mês sem multa:</strong> dá para testar o plano mensal sem ficar preso.</span>
-          <span><strong>Prazo honesto:</strong> atrasou a gravação de quarta, a entrega desloca na mesma medida.</span>
-          <span><strong>Garantia real:</strong> vale para a entrega do formato e do cartão no Diagnóstico, nunca para views ou vendas.</span>
-        </div>
+        <ul class="pricing-rules" data-reveal>
+          <li>Pagamento por Pix antecipado antes de abrir o ciclo.</li>
+          <li>No plano mensal, dá para sair no 1º mês sem multa.</li>
+          <li>Vídeo combinado que não foi gravado na semana vira carrossel na mesma semana e não acumula.</li>
+          <li>A garantia de devolução vale só para a entrega do formato e do cartão no Diagnóstico, nunca para views ou vendas.</li>
+        </ul>
       </div>
     </section>
 
     <!-- ===================================================================
-         7. COMPARAÇÃO HONESTA
+         5. QUEM É O ENZO (ENXUTO, SEM FOTO REPETIDA)
          =================================================================== -->
-    <section class="band band--paper" id="comparacao" aria-labelledby="comparacao-h">
-      <div class="wrap">
-        <div class="section-header section-header--split" data-reveal>
-          <div class="section-header__stack">
-            <p class="mono-tag">Comparação honesta</p>
-            <h2 class="display-h2" id="comparacao-h">Onde eu ganho e onde eu não entro.</h2>
-          </div>
-          <p class="lead">
-            Eu não tento parecer produtora presencial nem agência completa. Meu trabalho existe para quem consegue gravar no celular e precisa de cabeça criativa e edição toda semana.
-          </p>
-        </div>
-
-        <div class="compare-wrap" data-reveal>
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th scope="col">O que entra</th>
-                <th scope="col">Sozinho</th>
-                <th scope="col">Editor avulso</th>
-                <th scope="col">Agência completa</th>
-                <th scope="col" class="col-enzo">
-                  <span class="compare-enzo-head">
-                    <img src="media/enzo-perfil.jpg" alt="" width="26" height="26" loading="lazy">
-                    Enzo
-                  </span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Ideia e pauta toda semana</th>
-                <td data-label="Sozinho">Você</td>
-                <td data-label="Editor avulso" class="cell-no">Não entra</td>
-                <td data-label="Agência completa">Entra</td>
-                <td data-label="Enzo" class="col-enzo">Entra</td>
-              </tr>
-              <tr>
-                <th scope="row">Direção do que gravar</th>
-                <td data-label="Sozinho">Você</td>
-                <td data-label="Editor avulso" class="cell-no">Não entra</td>
-                <td data-label="Agência completa">Entra</td>
-                <td data-label="Enzo" class="col-enzo">Entra</td>
-              </tr>
-              <tr>
-                <th scope="row">Edição remota toda semana</th>
-                <td data-label="Sozinho">Você</td>
-                <td data-label="Editor avulso">Entra</td>
-                <td data-label="Agência completa">Entra</td>
-                <td data-label="Enzo" class="col-enzo">Entra</td>
-              </tr>
-              <tr>
-                <th scope="row">Leitura de números e ajuste</th>
-                <td data-label="Sozinho">Você</td>
-                <td data-label="Editor avulso" class="cell-no">Não entra</td>
-                <td data-label="Agência completa">Mensal</td>
-                <td data-label="Enzo" class="col-enzo">Em 7 dias</td>
-              </tr>
-              <tr>
-                <th scope="row">Captação presencial no local</th>
-                <td data-label="Sozinho">Você</td>
-                <td data-label="Editor avulso" class="cell-no">Não entra</td>
-                <td data-label="Agência completa">Entra</td>
-                <td data-label="Enzo" class="col-enzo cell-limit">Não entra</td>
-              </tr>
-              <tr>
-                <th scope="row">Gestão da conta e postagem</th>
-                <td data-label="Sozinho">Você</td>
-                <td data-label="Editor avulso" class="cell-no">Não entra</td>
-                <td data-label="Agência completa">Entra</td>
-                <td data-label="Enzo" class="col-enzo cell-limit">Você posta</td>
-              </tr>
-              <tr>
-                <th scope="row">Garantia de viralização ou vendas</th>
-                <td data-label="Sozinho">Não</td>
-                <td data-label="Editor avulso">Não</td>
-                <td data-label="Agência completa">Às vezes</td>
-                <td data-label="Enzo" class="col-enzo cell-limit">Nunca</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p class="compare-honesty" data-reveal>
-          <strong>Se você precisa de gente filmando no local ou cuidando do seu Instagram inteiro, uma agência completa atende melhor.</strong>
-          Se você grava no celular e precisa de ideias, direção, edição remota e leitura semanal, é aqui que eu entro.
-        </p>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         8. QUEM É ENZO
-         =================================================================== -->
-    <section class="band band--paper-alt" id="quem" aria-labelledby="quem-h">
-      <div class="wrap about-grid">
-        <figure class="about-portrait viewfinder" data-parallax data-reveal>
-          <img
-            src="media/enzo-perfil.jpg"
-            alt="Foto de perfil de Enzo Marinho"
-            width="800"
-            height="800"
-            loading="lazy">
-          <figcaption class="about-portrait__bar">
-            <span>Enzo Marinho</span>
-            <span>@enzosmarinho · Araçatuba, SP</span>
-          </figcaption>
-        </figure>
-
-        <div class="about-copy" data-reveal style="--delay: 90ms">
-          <p class="mono-tag">Quem pega no seu vídeo</p>
-          <h2 class="display-h2" id="quem-h">Editor e diretor em construção. Sem fingir agência grande.</h2>
-
+    <section class="band band--paper-alt" id="sobre" aria-labelledby="sobre-h">
+      <div class="wrap about-compact" data-reveal>
+        <div class="about-compact__copy">
+          <h2 class="display-h2" id="sobre-h">Quem vai trabalhar no seu vídeo</h2>
           <p>
-            Sou o Enzo Marinho, de Araçatuba (SP), no último semestre de Publicidade e Propaganda na UniSALESIANO.
-            Entre fevereiro de 2025 e julho de 2026 trabalhei como assistente de marketing CLT na Voti, colocando vídeo na rua toda semana sobre a rotina de lojistas.
+            Sou o Enzo Marinho, de Araçatuba (SP), no último semestre de Publicidade e Propaganda na UniSALESIANO. Entre fevereiro de 2025 e julho de 2026 fui assistente de marketing CLT na Voti, colocando vídeo na rua toda semana sobre a rotina de lojistas. Hoje atendo online como MEI.
           </p>
           <p>
-            Hoje atendo online como MEI. Edito no <strong>CapCut</strong> (minha ferramenta principal) e uso o <strong>DaVinci Resolve</strong> de forma limitada. Não finjo senioridade nem alego Premiere ou After Effects.
-            Uso ferramentas de apoio para pesquisa, organização, transcrição, legenda e medição, mas toda decisão criativa e o acabamento final passam por mim.
+            Edito principalmente no <strong>CapCut</strong> e uso o <strong>DaVinci Resolve</strong> de forma limitada (não alego Premiere nem After Effects). Uso ferramentas e IA no bastidor para agilizar pesquisa, transcrição, organização e leitura de números, mas toda escolha criativa e o acabamento final passam por mim.
           </p>
-          <p>
-            No meu Instagram eu mostro como faço, usando assuntos que eu gosto de verdade como jogos, equipamento e bastidor de edição. E aqui só entra cliente autorizado, com número real e sem promessa inflada.
-          </p>
-
-          <a class="ig-card" href="https://www.instagram.com/enzosmarinho/" target="_blank" rel="noopener">
-            <img src="media/enzo-perfil.jpg" alt="" width="48" height="48" loading="lazy">
-            <div class="ig-card__info">
-              <strong>@enzosmarinho · Instagram</strong>
-              <span>Enzo Marinho | Editor de vídeo. Ajudo negócios, canais e podcasts a postar toda semana. ↗</span>
-            </div>
-          </a>
-
-          <div class="facts-grid">
-            <div class="fact-tile">
-              <span>Cidade e atendimento</span>
-              <strong>Araçatuba, SP · 100% online</strong>
-            </div>
-            <div class="fact-tile">
-              <span>Formação</span>
-              <strong>Publicidade e Propaganda (UniSALESIANO)</strong>
-            </div>
-            <div class="fact-tile">
-              <span>Ferramentas reais</span>
-              <strong>CapCut (principal) · DaVinci (limitado)</strong>
-            </div>
-            <div class="fact-tile">
-              <span>Experiência</span>
-              <strong>Voti (CLT, fev/2025 a jul/2026) · MEI hoje</strong>
-            </div>
+          <div>
+            <a class="inline-link" href="https://www.instagram.com/enzosmarinho/" target="_blank" rel="noopener">
+              Ver bastidores no Instagram @enzosmarinho
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
+
+        <ul class="about-ledger" aria-label="Resumo prático">
+          <li><span>Cidade</span><strong>Araçatuba, SP (online)</strong></li>
+          <li><span>Formação</span><strong>Publicidade e Propaganda, UniSALESIANO</strong></li>
+          <li><span>Experiência CLT</span><strong>Voti (fev/2025 a jul/2026)</strong></li>
+          <li><span>Ferramentas</span><strong>CapCut · DaVinci (limitado)</strong></li>
+          <li><span>Atendimento</span><strong>MEI · Brasil todo</strong></li>
+        </ul>
       </div>
     </section>
 
     <!-- ===================================================================
-         9. PERGUNTAS FREQUENTES
+         6. DÚVIDAS RÁPIDAS (5 ITENS FECHADOS POR PADRÃO)
          =================================================================== -->
-    <section class="band band--paper" id="perguntas" aria-labelledby="perguntas-h">
+    <section class="band band--paper" id="duvidas" aria-labelledby="duvidas-h">
       <div class="wrap">
         <div class="section-header" data-reveal>
-          <p class="mono-tag">Dúvidas diretas</p>
-          <h2 class="display-h2" id="perguntas-h">Perguntas antes do Diagnóstico.</h2>
+          <h2 class="display-h2" id="duvidas-h">Dúvidas antes de fechar</h2>
         </div>
 
         <div class="faq-list" data-reveal>
-          <details class="faq-item" open>
-            <summary>Quanto custa o Diagnóstico e os planos?</summary>
+          <details class="faq-item">
+            <summary>Dá para gravar só no celular, sem câmera profissional?</summary>
             <div class="faq-item__body">
-              O Diagnóstico + Mapa de Formatos custa <strong data-preco-diagnostico>R$ 350</strong> (100% abatido se você fechar plano em até 15 dias).
-              A Direção Semanal custa <strong>R$ 690 por ciclo de 4 semanas</strong>. A Cadência Modular segue a conta 690 + 280 por vídeo semanal + 120 por carrossel semanal (padrão 4 vídeos + 3 carrosséis: <strong>R$ 2.170 por ciclo</strong>). Pagamento por Pix antecipado.
+              Dá sim. Todo o trabalho parte do celular. No Diagnóstico você recebe um guia direto de enquadramento, luz simples e áudio para gravar onde já trabalha.
             </div>
           </details>
 
           <details class="faq-item">
             <summary>Preciso ter muitos seguidores para valer a pena?</summary>
             <div class="faq-item__body">
-              Não. O formato certo para quem compra pesa mais do que o tamanho do perfil. O vídeo do Phil teve umas 2 mil visualizações e já trouxe um aluno sem anúncio. Mesmo assim, eu não prometo seguidores, viralização nem vendas. Garanto o trabalho, o prazo e a medição honesta.
+              Não. O vídeo do Phil teve pouco mais de 2 mil visualizações e já trouxe um aluno sem anúncio. Mesmo assim, eu não prometo seguidores, viralização nem vendas. Garanto o trabalho combinado, o prazo e a medição honesta.
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>Dá para gravar só no celular mesmo sem câmera?</summary>
+            <summary>Como funcionam os prazos se eu atrasar uma gravação?</summary>
             <div class="faq-item__body">
-              Dá sim. O método inteiro parte do celular. No Diagnóstico você recebe um guia direto de enquadramento, luz simples e áudio para gravar onde você já trabalha.
+              O material do Diagnóstico sai em até 2 dias úteis depois da conversa. Na Cadência, as pautas chegam segunda, você manda os brutos até quarta e recebe pronto na sexta. Se atrasar na quarta, a entrega de sexta desloca na mesma medida, sem correria no fim de semana.
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>Qual é o prazo do Diagnóstico e da edição?</summary>
+            <summary>E se eu quiser cancelar depois de começar um plano?</summary>
             <div class="faq-item__body">
-              O Diagnóstico completo sai em até <strong>2 dias úteis</strong> depois da nossa conversa. Na Cadência, as pautas chegam segunda, você grava e manda os brutos até quarta, e eu devolvo pronto na sexta. Se a gravação atrasar, a entrega desloca na mesma medida.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>Como funciona se eu quiser cancelar?</summary>
-            <div class="faq-item__body">
-              No plano mensal você pode sair no 1º mês sem multa. Depois disso, o aviso é de 30 dias. Na Direção Semanal, basta avisar até 5 dias antes do próximo vencimento.
+              No plano mensal você pode sair no 1º mês sem multa. Depois do primeiro mês, o aviso é de 30 dias. Na Direção Semanal, basta avisar até 5 dias antes do próximo vencimento.
             </div>
           </details>
 
           <details class="faq-item">
             <summary>Minha profissão tem conselho (OAB, CRM, CRO, CRP). Dá para fazer?</summary>
             <div class="faq-item__body">
-              Sim. As regras do seu conselho entram na ficha antes da primeira pauta para o roteiro respeitar os limites técnicos e éticos. A aprovação final e a responsabilidade do que vai ao ar continuam sempre com você.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>Você atende fora de Araçatuba?</summary>
-            <div class="faq-item__body">
-              Atendo. Como toda a direção, o roteiro, a edição e a leitura dos números são remotos, a cidade não atrapalha em nada.
+              Dá sim. As regras do seu conselho entram na ficha antes da primeira pauta para o roteiro respeitar os limites da área. A aprovação final e a responsabilidade do que vai ao ar continuam sempre com você.
             </div>
           </details>
         </div>
@@ -981,30 +546,26 @@
     </section>
 
     <!-- ===================================================================
-         10. DIAGNÓSTICO DE QUALIFICAÇÃO -> WHATSAPP
+         7. PEDIR DIAGNÓSTICO (5 CAMPOS RÁPIDOS -> WHATSAPP)
          =================================================================== -->
     <section class="band band--studio" id="diagnostico" aria-labelledby="diagnostico-h">
       <div class="wrap funnel-grid">
         <div class="funnel-aside" data-reveal>
-          <p class="mono-tag">
-            <span class="rec-dot" aria-hidden="true"></span>
-            Qualificação rápida · 2 minutos
-          </p>
-          <h2 class="display-h2" id="diagnostico-h">Me conta do seu perfil para o Diagnóstico.</h2>
+          <h2 class="display-h2" id="diagnostico-h">Me conte do seu perfil</h2>
           <p class="lead">
-            Preencha aqui do lado. Quando clicar no botão, o WhatsApp abre com sua mensagem pronta e você decide se manda. Nada fica salvo neste site e eu não mando WhatsApp frio em massa.
+            Preencha os 5 campos abaixo. Ao clicar no botão, o WhatsApp abre com a mensagem pronta e você decide se manda. Nada fica salvo neste site.
           </p>
 
-          <div class="wa-preview" aria-label="Pré-visualização da mensagem que será aberta no WhatsApp">
+          <div class="wa-preview" aria-label="Prévia da mensagem do WhatsApp">
             <div class="wa-preview__head">
-              <span>Prévia da mensagem · WhatsApp</span>
-              <span>Você edita lá se quiser</span>
+              <span>Mensagem que vai abrir no WhatsApp</span>
+              <span>Editável lá</span>
             </div>
             <pre class="wa-preview__body" data-wa-preview></pre>
           </div>
         </div>
 
-        <div class="form-card" data-reveal style="--delay: 90ms">
+        <div class="form-card" data-reveal>
           <form class="qual-form" action="https://api.whatsapp.com/send" method="get" target="_blank" data-whatsapp-form novalidate>
             <input type="hidden" name="text" value="" data-wa-text>
 
@@ -1015,8 +576,8 @@
             </div>
 
             <div class="field">
-              <label for="f-perfil">Perfil, canal ou podcast</label>
-              <input id="f-perfil" type="text" autocomplete="off" required placeholder="@seuperfil ou link" aria-describedby="f-perfil-err">
+              <label for="f-perfil">Seu @ ou link do perfil</label>
+              <input id="f-perfil" type="text" autocomplete="off" required placeholder="@seuperfil" aria-describedby="f-perfil-err">
               <span class="field__err" id="f-perfil-err" hidden>Informe o @ ou link do perfil.</span>
             </div>
 
@@ -1024,7 +585,7 @@
               <label for="f-tipo">O que você tem</label>
               <select id="f-tipo" required aria-describedby="f-tipo-err">
                 <option value="">Escolha</option>
-                <option>Negócio / serviço</option>
+                <option>Negócio ou serviço</option>
                 <option>Canal (YouTube / Reels)</option>
                 <option>Podcast</option>
                 <option>Perfil profissional</option>
@@ -1034,52 +595,33 @@
             </div>
 
             <div class="field">
-              <label for="f-freq">Quanto você posta hoje</label>
-              <select id="f-freq" required aria-describedby="f-freq-err">
-                <option value="">Escolha</option>
-                <option>Ainda não posto</option>
-                <option>Menos de 1 vídeo por semana</option>
-                <option>1 vídeo por semana</option>
-                <option>2 a 3 vídeos por semana</option>
-                <option>4 ou mais por semana</option>
-              </select>
-              <span class="field__err" id="f-freq-err" hidden>Escolha quanto você posta hoje.</span>
-            </div>
-
-            <div class="field field--full">
-              <label for="f-trava">Qual é sua maior trava hoje?</label>
+              <label for="f-trava">O que mais trava seu perfil hoje</label>
               <select id="f-trava" required aria-describedby="f-trava-err">
                 <option value="">Escolha</option>
                 <option>Não sei o que gravar toda semana</option>
                 <option>Travo na frente da câmera</option>
                 <option>Não tenho tempo para editar</option>
-                <option>Posto, mas não gera conversa</option>
-                <option>Outra trava</option>
+                <option>Posto, mas não puxa conversa</option>
+                <option>Outra coisa</option>
               </select>
               <span class="field__err" id="f-trava-err" hidden>Escolha sua maior trava.</span>
             </div>
 
-            <div class="field">
-              <label for="f-invest">Investimento pretendido</label>
-              <select id="f-invest" required aria-describedby="f-invest-err">
+            <div class="field field--full">
+              <label for="f-interesse">Por onde você quer começar</label>
+              <select id="f-interesse" required aria-describedby="f-interesse-err">
                 <option value="">Escolha</option>
-                <option>Só o Diagnóstico por agora</option>
-                <option>Até R$ 700/mês (Direção Semanal)</option>
-                <option>De R$ 700 a R$ 2.200/mês (Cadência)</option>
-                <option>Acima de R$ 2.200/mês</option>
+                <option>Só o Diagnóstico (R$ 350)</option>
+                <option>Diagnóstico + Direção Semanal (R$ 690/ciclo)</option>
+                <option>Diagnóstico + Cadência Modular</option>
+                <option>Ainda vou decidir na conversa</option>
               </select>
-              <span class="field__err" id="f-invest-err" hidden>Escolha uma faixa de investimento.</span>
-            </div>
-
-            <div class="field">
-              <label for="f-whats">Seu WhatsApp (com DDD)</label>
-              <input id="f-whats" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(18) 99999-9999" aria-describedby="f-whats-err">
-              <span class="field__err" id="f-whats-err" hidden>Escreva um WhatsApp válido com DDD.</span>
+              <span class="field__err" id="f-interesse-err" hidden>Escolha por onde quer começar.</span>
             </div>
 
             <div class="form-actions">
               <button class="btn btn--primary" type="submit">
-                Abrir WhatsApp com minhas respostas
+                Abrir WhatsApp com a mensagem
                 <svg class="arrow-right" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
@@ -1091,7 +633,7 @@
 
             <noscript>
               <p class="form-status field--full">
-                Sem JavaScript a mensagem não sai preenchida. Me chame direto no
+                Sem JavaScript a mensagem não sai preenchida. Pode me chamar direto no
                 <a class="inline-link" href="https://www.instagram.com/enzosmarinho/">Instagram @enzosmarinho</a>.
               </p>
             </noscript>
@@ -1101,62 +643,30 @@
     </section>
   </main>
 
-  <!-- =====================================================================
-       11. RODAPÉ
-       ===================================================================== -->
   <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="brand-mark" href="#hero">
-            <span class="brand-mark__badge" aria-hidden="true">E</span>
-            <span>Enzo Marinho</span>
-          </a>
-          <p>
-            Araçatuba, SP · Atendimento 100% online para negócios, canais e podcasts.
-            Você grava no celular, eu dirijo e edito remoto.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h3>Provas</h3>
-          <ul>
-            <li><a href="#provas">Caso Phil</a></li>
-            <li><a href="#voti">Case Voti</a></li>
-            <li><a href="#trabalhos">Vitrine de vídeos</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3>Serviço</h3>
-          <ul>
-            <li><a href="#como">Como funciona</a></li>
-            <li><a href="#precos">Preços e calculadora</a></li>
-            <li><a href="#comparacao">Comparação</a></li>
-            <li><a href="#perguntas">Perguntas frequentes</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3>Contato &amp; EN</h3>
-          <ul>
-            <li><a href="mailto:enzosmarinho@hotmail.com">enzosmarinho@hotmail.com</a></li>
-            <li><a href="https://www.instagram.com/enzosmarinho/" target="_blank" rel="noopener">Instagram @enzosmarinho</a></li>
-            <li><a href="#diagnostico">Diagnóstico via WhatsApp</a></li>
-            <li><a href="work/" hreflang="en" lang="en">English (Work &amp; Hiring)</a></li>
-          </ul>
+      <div class="footer-bar">
+        <a class="brand-mark" href="#hero">
+          <span class="brand-mark__badge" aria-hidden="true">E</span>
+          <span>Enzo Marinho</span>
+        </a>
+        <div class="footer-links">
+          <a href="videos/">Vídeos</a>
+          <a href="#precos">Preços</a>
+          <a href="https://www.instagram.com/enzosmarinho/" target="_blank" rel="noopener">Instagram @enzosmarinho</a>
+          <a href="mailto:enzosmarinho@hotmail.com">enzosmarinho@hotmail.com</a>
+          <a href="work/" hreflang="en" lang="en">English (/work)</a>
         </div>
       </div>
-
       <div class="footer-legal">
-        <span>&copy; 2026 Enzo Marinho · MEI · Araçatuba, SP · Atendimento online</span>
+        <span>© 2026 Enzo Marinho · Araçatuba, SP · MEI · Atendimento online</span>
         <span>Sem promessa de viralização, seguidores ou vendas.</span>
       </div>
     </div>
   </footer>
 
   <nav class="mobile-dock" aria-label="Atalho para Diagnóstico" data-mobile-dock>
-    <a class="btn btn--primary btn--full btn--sm" href="#diagnostico">Quero o Diagnóstico</a>
+    <a class="btn btn--primary btn--full btn--sm" href="#diagnostico">Quero o Diagnóstico (<span data-preco-diagnostico>R$ 350</span>)</a>
   </nav>
 
   <script type="module" src="site.js"></script>
