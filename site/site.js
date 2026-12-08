@@ -186,16 +186,20 @@ if (countEls.length && 'IntersectionObserver' in window && !reduceMotion.matches
 }
 
 // --------------------------------------------------------------------------
-// 3. VÍDEOS MUDOS EM LOOP LIMPO (SEM CONTROLE NEM MARCA DE TEMPO NO VÍDEO)
+// 3. VÍDEOS MUDOS EM LOOP LIMPO (AUTOPLAY GARANTIDO EM DESKTOP E MOBILE)
 // --------------------------------------------------------------------------
-const videos = [...document.querySelectorAll('video[data-src]')];
+const videos = [...document.querySelectorAll('video')];
 const pauseButtons = [...document.querySelectorAll('[data-pause-previews]')];
-const visibleVideos = new Set();
-let globalPaused = reduceMotion.matches;
+let globalPaused = false;
 
-const playVid = (vid) => {
+const ensurePlay = (vid) => {
   if (globalPaused) return;
-  if (!vid.src) vid.src = vid.dataset.src;
+  const philWrap = vid.closest('[data-phil-frame]');
+  if (philWrap && philWrap.classList.contains('is-before')) return;
+  vid.defaultMuted = true;
+  vid.muted = true;
+  vid.loop = true;
+  vid.playsInline = true;
   const p = vid.play();
   if (p) p.catch(() => {});
 };
@@ -216,27 +220,39 @@ const setGlobalPaused = (val) => {
   if (globalPaused) {
     videos.forEach((v) => v.pause());
   } else {
-    visibleVideos.forEach(playVid);
+    videos.forEach(ensurePlay);
   }
 };
+
+videos.forEach((v) => {
+  v.defaultMuted = true;
+  v.muted = true;
+  v.loop = true;
+  v.playsInline = true;
+  v.addEventListener('loadeddata', () => ensurePlay(v));
+  v.addEventListener('canplay', () => ensurePlay(v));
+  ensurePlay(v);
+});
 
 if (videos.length && 'IntersectionObserver' in window) {
   const vio = new IntersectionObserver((entries) => {
     entries.forEach(({ target, isIntersecting }) => {
-      if (isIntersecting) {
-        visibleVideos.add(target);
-        playVid(target);
-      } else {
-        visibleVideos.delete(target);
-        target.pause();
-      }
+      if (isIntersecting) ensurePlay(target);
+      else target.pause();
     });
-  }, { rootMargin: '180px 0px' });
+  }, { rootMargin: '250px 0px' });
   videos.forEach((v) => vio.observe(v));
 }
 
+// Fallback para navegadores mobile que só liberam play no primeiro toque/scroll
+const unlockAll = () => {
+  if (!globalPaused) videos.forEach(ensurePlay);
+};
+['pointerdown', 'touchstart', 'scroll'].forEach((ev) => {
+  window.addEventListener(ev, unlockAll, { once: true, passive: true });
+});
+
 pauseButtons.forEach((btn) => btn.addEventListener('click', () => setGlobalPaused(!globalPaused)));
-reduceMotion.addEventListener?.('change', () => setGlobalPaused(reduceMotion.matches));
 syncGlobalButtons();
 
 // --------------------------------------------------------------------------
@@ -247,7 +263,7 @@ if (philFrame) {
   const btns = [...philFrame.querySelectorAll('[data-phil-mode]')];
   const layerA = philFrame.querySelector('[data-phil-layer-a]');
   const layerB = philFrame.querySelector('[data-phil-layer-b]');
-  const philVid = philFrame.querySelector('video[data-src]');
+  const philVid = philFrame.querySelector('video');
 
   btns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -266,7 +282,7 @@ if (philFrame) {
       }
       if (philVid) {
         if (isBefore) philVid.pause();
-        else playVid(philVid);
+        else ensurePlay(philVid);
       }
     });
   });

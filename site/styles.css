@@ -643,6 +643,8 @@ html.js-anim .hero-enter {
   object-position: 50% 32%;
   transition: transform 560ms var(--ease);
 }
+.monitor__screen img { z-index: 1; }
+.monitor__screen video { z-index: 2; }
 .monitor:hover .monitor__screen video,
 .monitor:hover .monitor__screen img { transform: scale(1.03); }
 
@@ -802,7 +804,9 @@ html.js-anim .hero-enter {
   object-position: 50% 35%;
   transition: opacity 320ms var(--ease), transform 420ms var(--ease);
 }
-.phil-frame__before { opacity: 0; transform: scale(1.03); pointer-events: none; z-index: 3; }
+.phil-frame__media img { z-index: 1; }
+.phil-frame__media video { z-index: 2; }
+.phil-frame__before { opacity: 0; transform: scale(1.03); pointer-events: none; z-index: 3 !important; }
 .phil-frame.is-before .phil-frame__before { opacity: 1; transform: scale(1); }
 
 .phil-frame__layers { display: grid; grid-template-columns: 1fr 1fr; background: var(--ink); color: var(--ink-inv); border-top: 1px solid var(--studio-line); }
@@ -925,6 +929,8 @@ html.js-anim .metric-bars.is-pending .metric-bar__fill { transform: scaleX(0.06)
   object-position: 50% 24%;
   transition: transform 560ms var(--ease);
 }
+.reel-card__media img { z-index: 1; }
+.reel-card__media video { z-index: 2; }
 .reel-card:hover .reel-card__media img,
 .reel-card:hover .reel-card__media video { transform: scale(1.045); }
 
