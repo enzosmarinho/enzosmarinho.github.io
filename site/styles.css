@@ -1404,35 +1404,6 @@ ul, ol { padding: 0; list-style: none; }
 }
 
 /* ==========================================================================
-   PÁGINA /work/ (PLAYERS DE PODCAST EM ÁUDIO + CLIPES VERTICAIS)
-   ========================================================================== */
-.work-player {
-  border-radius: var(--r-md);
-  background: var(--studio-2);
-  border: 1px solid var(--studio-line);
-  padding: 1rem;
-  display: grid;
-  gap: 0.75rem;
-}
-.work-player video {
-  width: 100%;
-  border-radius: var(--r-xs);
-  background: #000;
-}
-.work-player__meta { font-size: 0.85rem; color: var(--muted-inv); }
-.work-verticals {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-.work-verticals video {
-  width: 100%;
-  aspect-ratio: 9 / 16;
-  border-radius: var(--r-xs);
-  background: #000;
-}
-
-/* ==========================================================================
    RODAPÉ COMPACTO & BARRA MOBILE
    ========================================================================== */
 .site-footer {
@@ -1518,7 +1489,6 @@ ul, ol { padding: 0; list-style: none; }
   .reel-grid--2,
   .reel-grid--3,
   .timeline-list,
-  .work-verticals { grid-template-columns: 1fr; }
   .ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mobile-dock { display: block; }
   .site-footer { padding-bottom: 5rem; }
